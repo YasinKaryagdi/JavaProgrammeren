@@ -17,11 +17,11 @@ parts:
           #- file: variabelen_parsons
       - file: H2copy/hoofdstuk2
         sections:
-          - file: H2/blackbox
-          - file: H2/input
-          - file: H2/testen_debuggen
-          - file: H2/booleaans_basis
-          - file: H2/oefeningen_week2
+          - file: H2copy/blackbox
+          - file: H2copy/input
+          - file: H2copy/testen_debuggen
+          - file: H2copy/booleaans_basis
+          - file: H2copy/oefeningen_week2
 
       - file: H2/hoofdstuk2
         sections:
