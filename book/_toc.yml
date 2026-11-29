@@ -15,11 +15,21 @@ parts:
           - file: H1/oefeningen_variabelen_print
           #- file: variabelen_printen_oefenen
           #- file: variabelen_parsons
+      # - file: H2/hoofdstuk2
+      #   sections:
+      #     - file: H2/blackbox
+      #     - file: H2/input
+      #     - file: H2/testen_debuggen
+      #     - file: H2/booleaans_basis
+      #     - file: H2/oefeningen_week2
+
       - file: H2/hoofdstuk2
         sections:
           - file: H2/blackbox
           - file: H2/input
-          - file: H2/testen_debuggen
+          - file: H2/input_getallen
+          - file: H2/testen
+          - file: H2/debuggen
           - file: H2/booleaans_basis
           - file: H2/oefeningen_week2
       - file: H3/hoofdstuk3

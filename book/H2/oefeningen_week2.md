@@ -1,46 +1,34 @@
-# Oefeningen: invoer, uitvoer, testen en booleans
+# Toepassen: haal je het doel?
 
-In deze oefening voorspel je eerst de uitvoer en bouw je daarna één Java-programma. Daarin gebruik je `Scanner`, een booleanvergelijking en test- en debugstappen.
+**Hoofdvraag:** haalt de speler het doel, en hoe controleer je of je programma dat goed bepaalt?
+
+De opdracht is steeds hetzelfde: het doel is gehaald bij **10 of meer ingevoerde punten**. Je telt **geen bonuspunt** mee.
 
 ## Inhoud
 
-1. [Starten](#starten)
-2. [Black box: verwacht de uitvoer](#1-black-box-verwacht-de-uitvoer)
-3. [Eindopdracht: haal je het doel?](#2-eindopdracht-haal-je-het-doel)
-4. [Uitbreiden](#uitbreiden-extra)
+1. [Leg eerst je verwachtingen vast](#verwachtingen)
+2. [Bekijk en voorspel de huidige code](#voorspel)
+3. [Voer uit, vergelijk en verbeter](#uitvoeren)
+4. [Uitbreiden: laat de speler het doel kiezen](#uitbreiden)
 5. [Afronden](#afronden)
 
-## Starten
+## 1. Leg eerst je verwachtingen vast {#verwachtingen}
 
-Je maakt voor deze oefening maar **één Java-bestand en één klasse**: `DoelCheck.java` met de klasse `DoelCheck`.
+Een speler voert punten in. Het doel is 10 of meer punten. Vul in elke rij eerst de **gewenste uitkomst** in. Bekijk de code nog niet en voer nog niets uit.
 
-1. Maak de klasse aan in Eclipse.
-2. Plak de startcode uit de eindopdracht in de klasse.
-3. Sla het bestand op en klik op **Run**.
-4. Typ je invoer in de **Console** en druk op Enter.
-
-## 1. Black box: verwacht de uitvoer
-
-Een spel vraagt hoeveel punten de speler heeft. Het doel is **10 punten of meer**. Het programma print de naam van de speler en of het doel is gehaald.
-
-Vul eerst de verwachte uitkomst in. Schrijf nog geen code.
-
-| Invoer: punten | Verwachte uitkomst: doel gehaald |
+| Invoer: punten | Gewenste uitkomst: doel gehaald? |
 |---:|---|
-| 7 | |
+| 9 | |
 | 10 | |
-| 13 | |
+| 11 | |
 
-- Wat zijn de invoer en de uitvoer van het programma?
-- Waarom is het handig om de verwachte uitvoer vooraf vast te leggen?
+Bewaar je antwoorden. Je vergelijkt ze straks met de voorspelling van de code en de werkelijke uitvoer.
 
-Bewaar je tabel. Je gebruikt die bij het testen.
+## 2. Bekijk en voorspel de huidige code {#voorspel}
 
-## 2. Eindopdracht: haal je het doel?
+Dit eerste deel is vooral een **test- en debugopdracht**: het programma is grotendeels gegeven. Bekijk nu de startcode. Let op de vergelijking.
 
-Maak de black-boxbeschrijving na in Java. Het programma vraagt om de naam en het aantal punten. Daarna print het of de speler het doel heeft gehaald.
-
-Gebruik deze startcode in `DoelCheck.java`:
+Maak `DoelCheck.java` met de klasse `DoelCheck` en gebruik deze volledige code. De vergelijking is **bewust foutief**; herstel die nog niet.
 
 ```java
 import java.util.Scanner;
@@ -55,7 +43,7 @@ public class DoelCheck {
         System.out.print("Hoeveel punten heb je? ");
         int punten = invoer.nextInt();
 
-        // Deze vergelijking bevat een fout. Zoek die met de tests.
+        // Bewuste fout: het doel vraagt om 10 of meer, maar de code test iets anders.
         boolean doelGehaald = punten > 10;
 
         System.out.println(naam + ": doel gehaald = " + doelGehaald);
@@ -63,47 +51,76 @@ public class DoelCheck {
 }
 ```
 
-### Bouw, test en verbeter
+Voorspel wat de **huidige code** zal printen. Vul die voorspelling in zonder het programma uit te voeren.
 
-1. Voorspel wat het programma print bij 7, 10 en 13 punten.
-2. Voer de drie tests uit. Vergelijk de werkelijke uitkomst met je tabel uit opdracht 1.
-3. Voeg tijdelijk gelabelde debugregels toe om `punten` en `doelGehaald` te printen. Bijvoorbeeld:
+| Invoer: punten | Gewenste uitkomst | Voorspelling bij huidige code | Werkelijke uitkomst |
+|---:|---|---|---|
+| 9 | `false` | | |
+| 10 | `true` | | |
+| 11 | `true` | | |
 
-   ```java
-   System.out.println("DEBUG punten: " + punten);
-   System.out.println("DEBUG doelGehaald: " + doelGehaald);
-   ```
+## 3. Voer uit, vergelijk en verbeter {#uitvoeren}
 
-4. Gebruik de uitvoer om de fout te vinden. Het doel is gehaald bij **10 of meer** punten.
-5. Pas de vergelijking aan en voer alle drie de tests opnieuw uit.
+Voer nu de drie tests uit in Eclipse:
+
+1. Klik op **Run**.
+2. Klik in de **Console**.
+3. Typ een naam en druk op Enter.
+4. Typ achtereenvolgens `9`, `10` en `11` als punten. Start het programma voor elke test opnieuw.
+5. Noteer de werkelijke uitkomst in de tabel.
+6. Vergelijk de gewenste uitkomst met je voorspelling en met de werkelijke uitkomst.
+
+De uitvoer bevat ook de naam, bijvoorbeeld `Noor: doel gehaald = false`. Noteer in de tabel alleen `true` of `false`.
+
+### Onderzoek en herstel
+
+Voeg tijdelijk deze debug-prints toe **na de berekening van `doelGehaald` en vóór de gewone uitvoer**:
+
+```java
+System.out.println("[DEBUG] punten = " + punten);
+System.out.println("[DEBUG] doelGehaald = " + doelGehaald);
+```
+
+Voer de tests opnieuw uit en gebruik de debug-uitvoer om te controleren welke score is ingelezen en welk antwoord de vergelijking oplevert. Herstel de vergelijking zodat het doel wordt gehaald bij **10 of meer ingevoerde punten**. Voer daarna alle drie de tests opnieuw uit.
+
+| Test | Gewenste uitkomst na herstel |
+|---:|---|
+| 9 punten | `false` |
+| 10 punten | `true` |
+| 11 punten | `true` |
+
+De test met 10 punten is belangrijk: die controleert precies de grens van de opdracht. Haal na het testen de tijdelijke `[DEBUG]`-regels weer weg.
 
 ### Denk na
 
-- Welke `Scanner`-methode leest een hele regel tekst? Welke leest een geheel getal?
-- Welke operator controleert of punten **10 of meer** zijn?
+- Welke Scanner-methode leest de naam? Welke leest het aantal punten?
+- Wat betekent `>=`?
+- Waarom moet de test op precies 10 punten erin staan?
 - Wat is het verschil tussen `=` en `==`?
-- Waarom was de test met 10 punten belangrijk?
 
-## Uitbreiden
+## 4. Uitbreiden: laat de speler het doel kiezen {#uitbreiden}
 
-Laat de speler zelf kiezen hoeveel punten nodig zijn om het doel te halen. Breid je bestaande programma uit; maak **geen nieuwe klasse of bestand**.
+Nu bouw je zelf verder. Breid `DoelCheck.java` uit; maak geen nieuw bestand of nieuwe klasse.
 
-1. Vraag na de naam en score ook hoeveel punten nodig zijn voor het doel.
-2. Sla dat getal op in een variabele, bijvoorbeeld `doel`. Welke type hoort bij deze variabele?
-3. Test je programma met deze gevallen:
+Laat het programma naast de naam en punten ook vragen hoeveel punten nodig zijn om het doel te halen. Sla dit getal op in een `int`-variabele, bijvoorbeeld `doel`. Pas daarna de vergelijking aan zodat die het **ingevoerde doel** gebruikt in plaats van het vaste getal 10.
 
-| Naam | Punten | Doel | Verwachte uitkomst |
+De volgorde van de invoer is: naam als tekst, punten als geheel getal, doel als geheel getal. Gebruik de vier tests hieronder. Bij de eerste twee is het doel 10; zo controleer je ook de oorspronkelijke basistests opnieuw.
+
+| Naam | Punten | Doel | Gewenste uitkomst: doel gehaald? |
 |---|---:|---:|---|
 | Tugba | 8 | 10 | `false` |
 | Sam | 10 | 10 | `true` |
 | Noor | 13 | 12 | `true` |
 | Oli | 10 | 12 | `false` |
 
-Klopt het? Zo niet, kijk wat er mis is aan de hand van de debugregels.
+Voeg daarnaast zelf één test toe **op de grens**: kies punten die precies gelijk zijn aan het doel. Noteer de gewenste uitkomst en test die ook.
 
-## Afronden
+Leg kort uit waarom een test op de grens belangrijk is. Voer alle vier de gegeven uitbreidingstests én je eigen grensgeval uit. Gebruik `[DEBUG]` tijdelijk als je een verschil onderzoekt en verwijder de debug-prints daarna.
+
+## 5. Afronden {#afronden}
 
 - Sla `DoelCheck.java` op.
-- Controleer dat de tests voor 7, 10 en 13 punten kloppen.
-- Als je de uitbreiding hebt gemaakt, controleer dan ook alle drie de extra testgevallen.
-- Lever het `.java`-bestand in op itslearning.
+- Controleer opnieuw de drie basistests: 9, 10 en 11 punten, met doel 10.
+- Controleer alle **vier gegeven uitbreidingstests** en je eigen grensgeval.
+- Verwijder tijdelijke debug-prints.
+- Lever `DoelCheck.java` in op de afgesproken plek.

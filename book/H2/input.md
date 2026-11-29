@@ -1,86 +1,74 @@
-# Invoer via de console
+# Tekst invoeren via de console
 
-Tot nu toe gaf je zelf waarden aan variabelen in je code. Met **invoer** (ook wel bekend als **input**) kan een gebruiker tijdens het uitvoeren van een programma informatie typen. Het programma kan die invoer opslaan in variabelen en later gebruiken.
+**Hoofdvraag:** hoe leest je programma een tekstantwoord uit de console?
 
-In deze les gebruik je Java’s `Scanner` om invoer uit de console te lezen.
+Met **invoer** kan iemand tijdens het uitvoeren van een programma informatie typen. In deze les leest `Scanner` één regel tekst. We beginnen met een eerste versie van de PuntenApp: de app vraagt om een naam en begroet de speler.
 
-## Een compleet voorbeeld
+## Gebruiken: voer de PuntenApp uit
 
-Maak in Eclipse een klasse met de naam `InputVoorbeeld`. De bestandsnaam moet `InputVoorbeeld.java` zijn. Vervang de inhoud van de klasse door deze code:
+Maak in Eclipse een klasse met de naam `PuntenApp`. De bestandsnaam is `PuntenApp.java`. Gebruik de volledige code:
 
 ```java
 import java.util.Scanner;
 
-public class InputVoorbeeld {
+public class PuntenApp {
     public static void main(String[] args) {
         Scanner invoer = new Scanner(System.in);
 
-        System.out.print("Wat is je volledige naam? ");
+        System.out.print("Wat is je naam? ");
         String naam = invoer.nextLine();
 
-        System.out.print("Hoe oud ben je? ");
-        int leeftijd = invoer.nextInt();
-
-        System.out.println("Hallo " + naam + ". Je bent " + leeftijd + " jaar oud.");
+        System.out.println("Hallo " + naam + "!");
     }
 }
 ```
 
-Klik op **Run**. Klik daarna in de Eclipse-**Console**, typ je antwoord en druk op Enter. Het programma wacht na elke vraag op invoer, dit komt door de methoden ...., want ....
+Voer het programma uit:
 
-Voorbeeld van de interactie:
+1. Klik op **Run**.
+2. Klik in de Eclipse-**Console**.
+3. Typ je naam.
+4. Druk op **Enter**.
+
+`invoer.nextLine()` wacht totdat een regel invoer beschikbaar is. Bij deze interactie is dat nadat je je antwoord hebt getypt en op Enter hebt gedrukt. De hele regel wordt in de variabele `naam` opgeslagen.
+
+Voorbeeld:
 
 ```text
-Wat is je volledige naam? Grote Geelstaart
-Hoe oud ben je? 16
-Hallo Grote Geelstaart. Je bent 16 jaar oud.
+Wat is je naam? Grote Geelstaart
+Hallo Grote Geelstaart!
 ```
 
-## Wat gebeurt er in de code?
+Test ook een naam van één woord en een naam van twee woorden. `nextLine()` leest de hele regel, dus ook de spatie in een naam van twee woorden.
 
-- `import java.util.Scanner;` maakt de klasse `Scanner` beschikbaar.
-- `Scanner invoer = new Scanner(System.in);` maakt een Scanner die invoer uit de console leest.
-- `System.out.print(...)` toont een vraag. Anders dan `println` begint `print` niet meteen een nieuwe regel.
-- `invoer.nextLine()` leest een hele regel tekst en levert een `String` op.
-- `invoer.nextInt()` leest een geheel getal en levert een `int` op.
-- De antwoorden worden opgeslagen in de variabelen `naam` en `leeftijd`.
+## Wat is een methodeaanroep?
 
-### Scanner leest invoer op verschillende manieren
+Een **methodeaanroep** is een opdracht waarmee je een bestaande methode gebruikt. Je herkent een methode vaak aan de haakjes achter de naam.
 
-De **methode** bepaalt welk type waarde je uit de invoer leest:
+- `invoer.nextLine()` leest een regel tekst en **geeft een waarde terug**. Die waarde slaan we op in `naam`.
+- `System.out.println("Hallo " + naam + "!")` **krijgt een waarde mee** tussen de haakjes en toont die op het scherm. We gebruiken hier de methode om iets te tonen.
 
-| Scanner-methode | Leest | Type resultaat |
-|---|---|---|
-| `nextLine()` | Een hele regel tekst | `String` |
-| `nextInt()` | Een geheel getal | `int` |
-| `nextDouble()` | Een kommagetal | `double` |
+Je gebruikt bestaande methodes; je maakt in deze les nog geen eigen methodes.
 
-Je hoeft dus niet te zeggen dat alle invoer in Java automatisch tekst is. `nextLine()` leest tekst; met `nextInt()` of `nextDouble()` leest `Scanner` een getal van dat type.
+## Aanpassen: verander de vraag en begroeting
 
-> **Let op:** voer bij `nextInt()` een geheel getal in, zoals `16`. Als je tekst invoert, kan Java de invoer niet als `int` lezen en ontstaat er een fout.
+Werk verder in `PuntenApp.java` en voer het programma na elke aanpassing opnieuw uit.
 
-## Opdrachten
+1. Verander de vraag bijvoorbeeld in `Wat is je spelersnaam?`.
+2. Verander de begroeting. Laat het programma bijvoorbeeld zeggen: `Welkom bij het spel, [naam]!`.
+3. Test opnieuw met een naam van één woord en een naam van twee woorden.
 
-Werk steeds in `InputVoorbeeld.java`. Voer het programma na elke aanpassing opnieuw uit.
+## Zelf maken: stel een andere tekstvraag
 
-1. Verander de eerste vraag in `Wat is je voornaam?`.
-2. Verander de begroeting zodat de computer ook zegt dat hij blij is dat je er bent.
-3. Verander de vraag over leeftijd in een vraag over je favoriete getal. Pas de naam van de variabele aan zodat die duidelijk beschrijft wat erin staat.
-4. Test het programma met verschillende invoer, bijvoorbeeld met een naam met twee woorden en met verschillende leeftijden.
+Pas `PuntenApp.java` aan zodat het programma een andere tekst vraagt, het antwoord opslaat en er een nette zin mee print. Bijvoorbeeld: vraag naar een favoriete kleur en print `Jouw favoriete kleur is ...`.
 
-### Zelf proberen
+Controleer voordat je klaar bent:
 
-Maak daarna een programma dat de gebruiker vraagt naar een favoriete sport en hoeveel jaar diegene die sport al doet. Print beide antwoorden in één nette zin.
+- Staat er een vraag met `System.out.print(...)`?
+- Leest `invoer.nextLine()` het antwoord?
+- Slaat een `String`-variabele het antwoord op?
+- Gebruik je het antwoord in de uitvoer?
 
-Gebruik `nextLine()` voor de sport en `nextInt()` voor het aantal jaren. De twee Scanner-methoden leveren verschillende typen waarden op.
+## Verder
 
-## Onthouden
-
-1. Maak één Scanner met `new Scanner(System.in);`, deze herbruik je telkens.
-2. Stel een vraag met `System.out.print(...)`.
-3. Lees het antwoord met de Scanner-methode die past bij het soort invoer.
-4. Sla het antwoord op in een variabele van het juiste type.
-
-In [het volgende onderdeel](blackbox.md) bekijken we programma’s als black box: welke invoer gaat erin en welke uitvoer komt eruit?
-
-> Deze codevoorbeelden gebruiken losse Java-klassen. De bestandsnaam moet overeenkomen met de naam achter `public class`.
+Je hebt nu tekst gelezen. De PuntenApp moet straks ook een score kunnen lezen en bewerken. Ga verder naar [Getallen invoeren en gebruiken](input_getallen.md).
