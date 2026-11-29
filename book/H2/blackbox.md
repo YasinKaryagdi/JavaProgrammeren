@@ -1,34 +1,50 @@
-# Black box: kijk naar input en output
+# Black box: focus op invoer en uitvoer
+Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat programmeren. Begin met de vraag: **wat moet erin gaan, en wat moet eruit komen?**. Oftwel, wat is het invoer, en wat is het uitvoer?
 
-## TODO benoem even wat input en output zijn. Verwerk dan in uitleg het woord "methode".
-Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat programmeren. Begin met de vraag: **wat moet erin gaan, en wat moet eruit komen?**
-
-Een **black box** helpt je om op dat gewenste gedrag te focussen. Je beschrijft of test het systeem aan de hand van de input die je geeft en de output die je verwacht. Wat er binnenin gebeurt, is op dat moment nog niet belangrijk. De implementatie kan later komen.
+Een **black box** is een doos waar je niet in kunt kijken. Je ziet alleen wat erin gaat en wat eruit komt. Zo kun je je op het gewenste gedrag richten, of het nu om een programma gaat of om een methode. Je beschrijft of test het systeem aan de hand van de invoer die je geeft en de uitvoer die je verwacht. Wat er binnenin gebeurt, is op dat moment nog niet belangrijk. De implementatie, oftewel de daadwerkelijke code die van de invoer de uitvoer maakt, kan later komen.
 
 ```{figure} ../../figures/blackbox.jpg
 ---
 width: 50%
 align: center
 ---
-Je ziet de input en de output. Wat er binnenin de black box gebeurt, hoef je nog niet te weten.
+Je ziet de invoer (input) en de uitvoer (output). Wat er binnenin de black box gebeurt, hoef je nog niet te weten.
 ```
 
 Bijvoorbeeld: stel dat we een programma willen maken dat bij elk ingevoerd getal 1 optelt. We kunnen eerst vastleggen welk gedrag we verwachten:
 
-| Input | Verwachte output |
+| Invoer | Verwachte uitvoer |
 |---:|---:|
 | 1 | 2 |
 | 2 | 3 |
 | 11 | 12 |
 
-Deze tabel beschrijft wat het programma moet doen. We hebben nog niet besloten hoe we dat programmeren. Later kunnen we de code schrijven en testen of die bij de voorbeelden de verwachte output geeft. Verschillende implementaties kunnen hetzelfde gedrag opleveren.
+Deze tabel beschrijft wat het programma moet doen. We hebben nog niet besloten hoe we dat programmeren. Later kunnen we de code schrijven en testen of die bij de voorbeelden de verwachte uitvoer geeft. Verschillende implementaties kunnen hetzelfde gedrag opleveren.
 
-## Functies/Methode
-Functies zijn ..., ze zijn handig omdat ... In Java worden functies ook wel **methode** genoemd. Het blackbox principe is hier handig om in te zetten, je hoeft bij methodes namelijk niet precies te weten wat erin gebeurt, alleen wat je erin moet stoppen, en wat er vervolgens uit komt, oftewel **hoe je het gebruikt**.
+## Functies en methodes
+Een functie is een klein programma binnen je programma. Dit mini-programma heeft altijd een naam. Je roept de functie aan met haar naam en stopt er invoer in. Wat er in de functie gebeurt, hoef je niet te weten. Vaak krijg je een resultaat terug: de uitvoer. Functies zijn handig omdat je code niet steeds hoeft te herhalen en omdat je programma overzichtelijk blijft. In Java heet een functie een **methode**.
+
+Je herkent een methode aan de **haakjes** achter de naam. Tussen die haakjes zet je de invoer. Je gebruikt methodes al als black box. Kijk maar naar dit programma:
+
+```java
+Scanner scanner = new Scanner(System.in);
+
+System.out.println("Geef een getal:");
+int getal = scanner.nextInt();
+int uitvoer = getal + 1;
+System.out.println(uitvoer);
+```
+
+Hier worden twee methodes gebruikt:
+
+- `scanner.nextInt()` heeft geen invoer tussen de haakjes. De methode leest wat de gebruiker typt en geeft een getal terug. Dat getal is de uitvoer van de methode.
+- `System.out.println(...)` krijgt een waarde mee tussen de haakjes en laat die op het scherm zien.
+
+Je weet niet hoe Java dit precies doet, maar je weet wel wat erin gaat en wat eruit komt. Dat is **hoe je het gebruikt**.
 
 ## Oefening: welke code past bij welke beschrijving?
 
-Hieronder staan vier tabellen met input en verwachte output, en vier Java-codefragmenten. Sleep elk programma naar de tabel waarvan de voorbeelden passen bij het gedrag van dat programma. Gebruik alle programma’s precies één keer. Klik daarna op **Controleer**.
+Hieronder staan vier tabellen met invoer en de verwachte uitvoer, en vier Java-codefragmenten. Sleep elk programma naar de tabel waarvan de voorbeelden passen bij het gedrag van dat programma. Gebruik alle programma’s precies één keer. Klik daarna op **Controleer**.
 
 
 ```{raw} html
@@ -271,9 +287,9 @@ Hieronder staan vier tabellen met input en verwachte output, en vier Java-codefr
 </details>
 
 <details>
-  <summary>Hoe helpt een input-outputtabel om te controleren of een programma doet wat je verwacht?</summary>
+  <summary>Hoe helpt een invoer-uitvoertabel om te controleren of een programma doet wat je verwacht?</summary>
 
-  <p><strong>Mogelijk antwoord:</strong> De tabel laat zien welke uitvoer bij verschillende inputs hoort. Je kunt de voorbeelden gebruiken om te testen of het programma de verwachte uitvoer geeft.</p>
+  <p><strong>Mogelijk antwoord:</strong> De tabel laat zien welke uitvoer bij verschillende invoeren hoort. Je kunt de voorbeelden gebruiken om te testen of het programma de verwachte uitvoer geeft.</p>
 </details>
 
 <details>

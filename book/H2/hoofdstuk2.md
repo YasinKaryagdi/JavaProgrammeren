@@ -6,11 +6,11 @@ We bekijken een programma eerst als een **black box**: er gaat invoer in en er k
 
 ## Dit hoofdstuk bevat
 
-1. [Invoer via de console](input.md)  
+1. [Een programma als black box](blackbox.md)  
+   Je leert over methodes en functies.... Je onderzoekt welke uitvoer bij een bepaalde invoer hoort. Je leert invoer, verwerking en uitvoer herkennen en verwachtingen vooraf opschrijven.
+   
+2. [Invoer via de console](input.md)  
    Je leert invoer lezen met `Scanner` en invoer gebruiken in een Java-programma. We beginnen met tekst en maken duidelijk dat `Scanner` verschillende typen invoer kan lezen.
-
-2. [Een programma als black box](blackbox.md)  
-   Je onderzoekt welke uitvoer bij een bepaalde invoer hoort. Je leert invoer, verwerking en uitvoer herkennen en verwachtingen vooraf opschrijven.
 
 3. [Testen en debuggen](testen_debuggen.md)  
    Je vergelijkt de verwachte uitvoer met de werkelijke uitvoer en leert veelvoorkomende Java-fouten herkennen en herstellen.
