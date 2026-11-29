@@ -16,7 +16,7 @@ Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat prog
 
 Een **black box** is een doos waar je niet in kunt kijken. Je ziet alleen wat erin gaat en wat eruit komt. Wat er binnenin gebeurt, is op dat moment niet belangrijk.
 
-Zo kun je ook naar een programma kijken. Je beschrijft eerst de **invoer** en de gewenste **uitvoer**. De implementatie, oftewel de code die de invoer verwerkt, komt daarna.
+Zo kun je ook naar een programma kijken. Je beschrijft eerst de **invoer** en de gewenste **uitvoer**. De **implementatie**, oftewel de code die de invoer verwerkt, komt daarna.
 
 ```{figure} ../../figures/blackbox.jpg
 ---
@@ -30,11 +30,10 @@ In dit hoofdstuk werken we met een programma dat **de kleinste van twee gehele g
 
 - **Invoer:** twee gehele getallen.
 - **Uitvoer:** de kleinste waarde, één keer geprint.
-- **Bij gelijke getallen:** het programma print die gedeelde waarde één keer.
 
 We gebruiken de namen `getal1` en `getal2` voor de twee getallen.
 
-> **Nog geen gebruikersinvoer:** in de eerste versie staan de waarden vast in de code. Die waarden zijn de gegevens die het programma verwerkt. In het volgende onderdeel laat je de gebruiker de getallen typen.
+<!-- > **Nog geen gebruikersinvoer:** in de eerste versie staan de waarden vast in de code. Die waarden zijn de gegevens die het programma verwerkt. In het volgende onderdeel laat je de gebruiker de getallen typen. -->
 
 ## Voorspel de uitvoer
 
@@ -94,11 +93,11 @@ Je hoeft nog niet elk onderdeel van de code te begrijpen. Voor nu is dit genoeg:
 - De `if-else` kiest welke van de twee printregels wordt uitgevoerd.
 - `System.out.println(...)` print de waarde tussen de haakjes.
 
-Een `if-else` is een **vertakking**, geen lus: er wordt een keuze gemaakt, geen code herhaald. In het onderdeel over booleans leer je precies hoe die keuze werkt.
+Een `if-else` is een **vertakking**: er wordt een keuze gemaakt. In het onderdeel over booleans leer je precies hoe die keuze werkt.
 
 ### Een methode als black box
 
-Ook een methode kun je als black box gebruiken. In Java herken je een methodeaanroep aan de haakjes achter de naam.
+Een methode, ook wel bekend als een functie, is ... Ook een **methode** kun je als black box bekijken. In Java herken je een methodeaanroep aan de haakjes achter de naam.
 
 Je gebruikt bijvoorbeeld al `System.out.println(...)`. Je geeft een waarde mee tussen de haakjes en Java laat die op het scherm zien. Je hoeft niet te weten hoe Java het afdrukken intern regelt om deze methode te kunnen gebruiken.
 
@@ -108,25 +107,25 @@ Je gebruikt bijvoorbeeld al `System.out.println(...)`. Je geeft een waarde mee t
 
 Bij **testen** vergelijk je de verwachte uitvoer met de **werkelijke uitvoer**: wat het programma echt laat zien.
 
-Breid je tabel uit met twee kolommen. Neem je voorspellingen over; verander ze niet alleen omdat het programma iets anders print.
+Breid je tabel uit met een kolom "Werkelijke uitvoer".
 
-| `getal1` | `getal2` | Verwachte uitvoer | Werkelijke uitvoer | Klopt het? |
-|---:|---:|---:|---:|---|
-| 5 | 8 | | | |
-| 8 | 5 | | | |
-| 6 | 6 | | | |
-| -3 | 2 | | | |
-| -2 | -7 | | | |
-| 0 | 4 | | | |
-| 4 | 0 | | | |
-| 0 | 0 | | | |
+| `getal1` | `getal2` | Verwachte uitvoer | Werkelijke uitvoer |
+|---:|---:|---:|---:|
+| 5 | 8 | | |
+| 8 | 5 | | |
+| 6 | 6 | | |
+| -3 | 2 | | |
+| -2 | -7 | | |
+| 0 | 4 | | |
+| 4 | 0 | | |
+| 0 | 0 | | |
 
 Werk voor elke rij zo:
 
 1. Pas alleen de waarden bij `getal1` en `getal2` aan. Laat de rest van de code staan.
 2. Sla het bestand op en voer het programma opnieuw uit.
 3. Noteer de werkelijke uitvoer uit de Console.
-4. Vergelijk die met je verwachting en vul **Klopt het?** in.
+4. Vergelijk de werkelijke uitvoer met je verwachting.
 
 Bijvoorbeeld: voor de tweede rij verander je de toekenningen in:
 
@@ -149,15 +148,8 @@ Een programma kan bij één invoer goed werken en bij een andere invoer een fout
 
 **Eén geslaagde test bewijst niet dat het programma altijd goed werkt.**
 
-Komt een uitkomst niet overeen met je verwachting? Controleer eerst je voorspelling en de waarden die je hebt ingesteld. Noteer daarna wat er anders is. Verderop leer je hoe je fouten gericht onderzoekt en herstelt.
+Komt een uitkomst niet overeen met je verwachting? Controleer eerst je voorspelling en de waarden die je hebt ingesteld. Noteer daarna wat er anders is.
 
-### Zelf een test bedenken
-
-Bedenk nog één invoerpaar dat niet in de tabel staat.
-
-1. Noteer de getallen en de verwachte uitvoer voordat je het programma uitvoert.
-2. Test je invoerpaar.
-3. Voeg het resultaat toe aan je tabel.
 
 ## Extra oefening: welke code past bij welke tabel?
 
@@ -421,12 +413,6 @@ Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord ope
   <summary>Waarom test je zowel 5 en 8 als 8 en 5?</summary>
 
   <p><strong>Mogelijk antwoord:</strong> De kleinste waarde moet niet afhangen van de volgorde. Met deze twee tests controleer je zowel de situatie waarin het eerste getal kleiner is als die waarin het tweede getal kleiner is.</p>
-</details>
-
-<details>
-  <summary>Wat moet het programma printen als de twee getallen gelijk zijn?</summary>
-
-  <p><strong>Mogelijk antwoord:</strong> Het print die gedeelde waarde één keer. Bij 6 en 6 is de uitvoer dus 6.</p>
 </details>
 
 <details>
