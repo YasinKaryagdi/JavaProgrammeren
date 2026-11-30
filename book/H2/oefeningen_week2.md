@@ -1,126 +1,194 @@
-# Toepassen: haal je het doel?
+# Oefening: het kleinste van drie getallen
 
-**Hoofdvraag:** haalt de speler het doel, en hoe controleer je of je programma dat goed bepaalt?
+In deze eindopdracht bouw je het programma uit de eerdere onderdelen verder uit. Eerst voorspel je de uitvoer. Daarna voeg je gebruikersinvoer toe en breid je de vertakking uit.
 
-De opdracht is steeds hetzelfde: het doel is gehaald bij **10 of meer ingevoerde punten**. Je telt **geen bonuspunt** mee.
+Je maakt één programma: `KleinsteGetal.java`, met de klasse `KleinsteGetal`.
 
 ## Inhoud
 
-1. [Leg eerst je verwachtingen vast](#verwachtingen)
-2. [Bekijk en voorspel de huidige code](#voorspel)
-3. [Voer uit, vergelijk en verbeter](#uitvoeren)
-4. [Uitbreiden: laat de speler het doel kiezen](#uitbreiden)
-5. [Afronden](#afronden)
+1. [Deel 1: stel een invoer-uitvoertabel op](#deel-1-stel-een-invoer-uitvoertabel-op)
+2. [Beginprogramma](#beginprogramma)
+3. [Deel 2: lees drie getallen in](#deel-2-lees-drie-getallen-in)
+4. [Deel 3: breid de vertakking uit](#deel-3-breid-de-vertakking-uit)
+5. [Bonus: print ook het op één na kleinste getal](#bonus-print-ook-het-op-één-na-kleinste-getal)
+6. [Afronden](#afronden)
+7. [Antwoordblad](#antwoordblad)
 
-## 1. Leg eerst je verwachtingen vast {#verwachtingen}
+## Deel 1: stel een invoer-uitvoertabel op
 
-Een speler voert punten in. Het doel is 10 of meer punten. Vul in elke rij eerst de **gewenste uitkomst** in. Bekijk de code nog niet en voer nog niets uit.
+Voor je de code aanpast, voorspel je wat het programma moet printen. Vul in elke rij de **kleinste waarde** in. Schrijf alleen de verwachte eindwaarde op.
 
-| Invoer: punten | Gewenste uitkomst: doel gehaald? |
-|---:|---|
-| 9 | |
-| 10 | |
-| 11 | |
+| `getal1` | `getal2` | `getal3` | Verwachte uitvoer |
+|---:|---:|---:|---:|
+| 5 | 8 | 12 | |
+| 8 | 5 | 12 | |
+| 8 | 12 | 5 | |
+| 5 | 5 | 12 | |
+| 12 | 5 | 5 | |
+| 4 | 4 | 4 | |
+| -3 | 2 | 8 | |
+| 5 | 0 | -2 | |
+| 0 | -4 | -2 | |
 
-Bewaar je antwoorden. Je vergelijkt ze straks met de voorspelling van de code en de werkelijke uitvoer.
+Denk bij het invullen aan deze vragen:
 
-## 2. Bekijk en voorspel de huidige code {#voorspel}
+- Wat gebeurt er als twee of drie getallen gelijk zijn?
+- Wat is de kleinste waarde als getallen negatief zijn of als er nul tussen staat?
 
-Dit eerste deel is vooral een **test- en debugopdracht**: het programma is grotendeels gegeven. Bekijk nu de startcode. Let op de vergelijking.
+Bewaar deze tabel. Na het testen vul je ook de kolommen **Werkelijke uitvoer** in.
 
-Maak `DoelCheck.java` met de klasse `DoelCheck` en gebruik deze volledige code. De vergelijking is **bewust foutief**; herstel die nog niet.
+## Beginprogramma
+
+Maak in Eclipse het bestand `KleinsteGetal.java` en de klasse `KleinsteGetal`. Als Eclipse bovenaan al een `package`-regel heeft toegevoegd, laat je die staan.
+
+Begin met het programma uit de eerdere onderdelen. Het gebruikt twee **vaste waarden** en print de kleinste van die twee.
 
 ```java
-import java.util.Scanner;
-
-public class DoelCheck {
+public class KleinsteGetal {
     public static void main(String[] args) {
-        Scanner invoer = new Scanner(System.in);
+        int getal1 = 5;
+        int getal2 = 8;
 
-        System.out.print("Wat is je naam? ");
-        String naam = invoer.nextLine();
-
-        System.out.print("Hoeveel punten heb je? ");
-        int punten = invoer.nextInt();
-
-        // Bewuste fout: het doel vraagt om 10 of meer, maar de code test iets anders.
-        boolean doelGehaald = punten > 10;
-
-        System.out.println(naam + ": doel gehaald = " + doelGehaald);
+        if (getal1 < getal2) {
+            System.out.println(getal1);
+        } else {
+            System.out.println(getal2);
+        }
     }
 }
 ```
 
-Voorspel wat de **huidige code** zal printen. Vul die voorspelling in zonder het programma uit te voeren.
+Sla het bestand op en voer het uit. De uitvoer is `5`. Voeg nog geen derde getal of gebruikersinvoer toe voordat je aan het volgende deel begint.
 
-| Invoer: punten | Gewenste uitkomst | Voorspelling bij huidige code | Werkelijke uitkomst |
-|---:|---|---|---|
-| 9 | `false` | | |
-| 10 | `true` | | |
-| 11 | `true` | | |
+## Deel 2: lees drie getallen in
 
-## 3. Voer uit, vergelijk en verbeter {#uitvoeren}
+Pas nu het programma aan zodat de gebruiker drie gehele getallen kan invoeren. De bestaande vertakking gebruikt in deze tussenstap nog maar `getal1` en `getal2`; `getal3` wordt nog niet gebruikt om de kleinste waarde te bepalen.
 
-Voer nu de drie tests uit in Eclipse:
+1. Voeg boven de klasse de import voor `Scanner` toe. Laat een eventuele `package`-regel daarboven staan.
+2. Maak in `main` één Scanner met de naam `scanner`.
+3. Vervang de twee vaste toekenningen door vragen en `scanner.nextInt()`-aanroepen.
+4. Voeg een vraag en een `scanner.nextInt()` voor `getal3` toe.
+5. Controleer tijdelijk of je drie getallen goed worden ingelezen door ze te printen. Verwijder die tijdelijke controleprints weer.
 
-1. Klik op **Run**.
-2. Klik in de **Console**.
-3. Typ een naam en druk op Enter.
-4. Typ achtereenvolgens `9`, `10` en `11` als punten. Start het programma voor elke test opnieuw.
-5. Noteer de werkelijke uitkomst in de tabel.
-6. Vergelijk de gewenste uitkomst met je voorspelling en met de werkelijke uitkomst.
-
-De uitvoer bevat ook de naam, bijvoorbeeld `Noor: doel gehaald = false`. Noteer in de tabel alleen `true` of `false`.
-
-### Onderzoek en herstel
-
-Voeg tijdelijk deze debug-prints toe **na de berekening van `doelGehaald` en vóór de gewone uitvoer**:
+Gebruik deze regels als voorbeeld voor de invoer van `getal1` en `getal2`; voeg zelf de derde invoerregel toe:
 
 ```java
-System.out.println("[DEBUG] punten = " + punten);
-System.out.println("[DEBUG] doelGehaald = " + doelGehaald);
+Scanner scanner = new Scanner(System.in);
+
+System.out.print("Eerste getal: ");
+int getal1 = scanner.nextInt();
+
+System.out.print("Tweede getal: ");
+int getal2 = scanner.nextInt();
 ```
 
-Voer de tests opnieuw uit en gebruik de debug-uitvoer om te controleren welke score is ingelezen en welk antwoord de vergelijking oplevert. Herstel de vergelijking zodat het doel wordt gehaald bij **10 of meer ingevoerde punten**. Voer daarna alle drie de tests opnieuw uit.
+De uiteindelijke variabelen moeten `getal1`, `getal2` en `getal3` heten. Voer het programma uit en controleer dat het om drie ingevoerde getallen vraagt. Het is normaal dat de uitkomst in deze tussenstap alleen afhangt van de eerste twee getallen.
 
-| Test | Gewenste uitkomst na herstel |
-|---:|---|
-| 9 punten | `false` |
-| 10 punten | `true` |
-| 11 punten | `true` |
+## Deel 3: breid de vertakking uit
 
-De test met 10 punten is belangrijk: die controleert precies de grens van de opdracht. Haal na het testen de tijdelijke `[DEBUG]`-regels weer weg.
+Pas de `if-else` zo aan dat het programma de kleinste van **alle drie** de ingevoerde getallen print.
 
-### Denk na
+- Denk na over welke vergelijkingen je nodig hebt om de drie waarden te vergelijken.
+- Gebruik `if-else`-vertakkingen. Je mag vertakkingen in elkaar zetten, zoals in `booleaans_basis.md`.
+- Houd rekening met gelijke waarden. De kleinste waarde moet ook dan maar één keer worden geprint.
+- Gebruik geen `Math.min`, sorteerfunctie, `&&` of `||` als vervanging voor de vertakkingen.
+- Laat tijdelijke controleprints weg uit je eindversie.
 
-- Welke Scanner-methode leest de naam? Welke leest het aantal punten?
-- Wat betekent `>=`?
-- Waarom moet de test op precies 10 punten erin staan?
-- Wat is het verschil tussen `=` en `==`?
+Voer het programma uit met alle rijen uit je invoer-uitvoertabel. Vul per test de werkelijke uitvoer en **Klopt het?** in.
 
-## 4. Uitbreiden: laat de speler het doel kiezen {#uitbreiden}
+| `getal1` | `getal2` | `getal3` | Verwachte uitvoer | Werkelijke uitvoer |
+|---:|---:|---:|---:|---:|
+| 5 | 8 | 12 | | |
+| 8 | 5 | 12 | | |
+| 8 | 12 | 5 | | |
+| 5 | 5 | 12 | | |
+| 12 | 5 | 5 | | |
+| 4 | 4 | 4 | | |
+| -3 | 2 | 8 | | |
+| 5 | 0 | -2 | | |
+| 0 | -4 | -2 | | |
 
-Nu bouw je zelf verder. Breid `DoelCheck.java` uit; maak geen nieuw bestand of nieuwe klasse.
+Gaat een test niet goed? Noteer wat je verwachtte en wat er werkelijk gebeurde. Zoek de oorzaak en pas je code aan. Voer daarna **alle** tests opnieuw uit.
 
-Laat het programma naast de naam en punten ook vragen hoeveel punten nodig zijn om het doel te halen. Sla dit getal op in een `int`-variabele, bijvoorbeeld `doel`. Pas daarna de vergelijking aan zodat die het **ingevoerde doel** gebruikt in plaats van het vaste getal 10.
+## Bonus: print ook het op één na kleinste getal
 
-De volgorde van de invoer is: naam als tekst, punten als geheel getal, doel als geheel getal. Gebruik de vier tests hieronder. Bij de eerste twee is het doel 10; zo controleer je ook de oorspronkelijke basistests opnieuw.
+Breid je programma uit zodat het naast het kleinste getal ook het **op één na kleinste getal** print.
 
-| Naam | Punten | Doel | Gewenste uitkomst: doel gehaald? |
-|---|---:|---:|---|
-| Tugba | 8 | 10 | `false` |
-| Sam | 10 | 10 | `true` |
-| Noor | 13 | 12 | `true` |
-| Oli | 10 | 12 | `false` |
+**Dubbele waarden tellen mee.** Bij de getallen `2`, `2` en `7` is het kleinste getal `2` en het op één na kleinste getal ook `2`.
 
-Voeg daarnaast zelf één test toe **op de grens**: kies punten die precies gelijk zijn aan het doel. Noteer de gewenste uitkomst en test die ook.
+Vul voordat je de bonus programmeert de verwachte tweede waarde in.
 
-Leg kort uit waarom een test op de grens belangrijk is. Voer alle vier de gegeven uitbreidingstests én je eigen grensgeval uit. Gebruik `[DEBUG]` tijdelijk als je een verschil onderzoekt en verwijder de debug-prints daarna.
+| `getal1` | `getal2` | `getal3` | Verwacht op één na kleinste |
+|---:|---:|---:|---:|
+| 1 | 4 | 7 | |
+| 4 | 1 | 7 | |
+| 4 | 7 | 1 | |
+| 2 | 2 | 7 | |
+| 2 | 7 | 2 | |
+| 7 | 2 | 2 | |
+| -3 | 2 | 8 | |
+| 5 | 0 | -2 | |
+| 4 | 4 | 4 | |
 
-## 5. Afronden {#afronden}
+Test ook de bonus. Als je bonus niet lukt, maak je eerst de opdracht voor de kleinste waarde goed af.
 
-- Sla `DoelCheck.java` op.
-- Controleer opnieuw de drie basistests: 9, 10 en 11 punten, met doel 10.
-- Controleer alle **vier gegeven uitbreidingstests** en je eigen grensgeval.
-- Verwijder tijdelijke debug-prints.
-- Lever `DoelCheck.java` in op de afgesproken plek.
+## Afronden
+
+Controleer voor je inlevert:
+
+- [ ] De klasse en het bestand heten `KleinsteGetal` en `KleinsteGetal.java`.
+- [ ] Het programma leest drie gehele getallen in met `Scanner`.
+- [ ] De vertakkingen bepalen de kleinste van alle drie de getallen.
+- [ ] De uitvoer is bij gelijke getallen ook correct.
+- [ ] Je hebt alle testgevallen uitgevoerd en de resultaten genoteerd.
+- [ ] Tijdelijke controleprints zijn verwijderd.
+- [ ] Als je de bonus hebt gemaakt, heb je ook die testgevallen gecontroleerd.
+- [ ] Je kunt uitleggen welke vergelijkingen je vertakking gebruikt.
+
+Lever je `.java`-bestand in volgens de afspraak van je docent.
+
+## Antwoordblad
+
+> Probeer de opdracht eerst zelf. Open dit antwoordblad pas nadat je de testtabellen hebt ingevuld.
+
+```{raw} html
+<details>
+  <summary>Antwoorden voor de invoer-uitvoertabel</summary>
+
+  <table>
+    <thead><tr><th>getal1</th><th>getal2</th><th>getal3</th><th>Kleinste waarde</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td>8</td><td>12</td><td>5</td></tr>
+      <tr><td>8</td><td>5</td><td>12</td><td>5</td></tr>
+      <tr><td>8</td><td>12</td><td>5</td><td>5</td></tr>
+      <tr><td>5</td><td>5</td><td>12</td><td>5</td></tr>
+      <tr><td>12</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+      <tr><td>-3</td><td>2</td><td>8</td><td>-3</td></tr>
+      <tr><td>5</td><td>0</td><td>-2</td><td>-2</td></tr>
+      <tr><td>0</td><td>-4</td><td>-2</td><td>-4</td></tr>
+    </tbody>
+  </table>
+</details>
+
+<details>
+  <summary>Antwoorden voor de bonus</summary>
+
+  <table>
+    <thead><tr><th>getal1</th><th>getal2</th><th>getal3</th><th>Op één na kleinste waarde</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>4</td><td>7</td><td>4</td></tr>
+      <tr><td>4</td><td>1</td><td>7</td><td>4</td></tr>
+      <tr><td>4</td><td>7</td><td>1</td><td>4</td></tr>
+      <tr><td>2</td><td>2</td><td>7</td><td>2</td></tr>
+      <tr><td>2</td><td>7</td><td>2</td><td>2</td></tr>
+      <tr><td>7</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>-3</td><td>2</td><td>8</td><td>2</td></tr>
+      <tr><td>5</td><td>0</td><td>-2</td><td>0</td></tr>
+      <tr><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+    </tbody>
+  </table>
+
+  <p>Bij drie gelijke getallen tellen de waarden op positie één en twee als de kleinste en op één na kleinste.</p>
+</details>
+```

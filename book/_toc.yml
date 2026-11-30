@@ -20,7 +20,7 @@ parts:
           - file: H2/blackbox
           - file: H2/input
           - file: H2/booleaans_basis
-          - file: H2copy/oefeningen_week2
+          - file: H2/oefeningen_week2
 
       # - file: H2/hoofdstuk2
       #   sections:
