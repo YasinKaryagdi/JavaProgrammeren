@@ -17,6 +17,11 @@ Programmeren is echt **NIET** gelijk aan coderen!!!!! Coderen is een belangrijk 
 
 In deze cursus gaan we **visueel programmeren** in **Java**. Aan het einde van deze curcus ben jij bekend met het programmeer proces en bezit jij verschillende programmeer vaardigheden, zoals algoritmes ontwerpen en programma's debuggen. 
 
+## Voor we beginnen
+**Je moet eerst een IDE installeren om Java programma's te kunnen schrijven en uitvoeren.** Verder is het belangrijk dat je weet hoe je een nieuwe project aanmaakt. **Voor elke opdracht moet je namelijk een nieuwe project aanmaken.** Ten slotte is het belangrijk dat je weet hoe je een programma moet uitvoeren.
+1. [Installatie](installatie.md)
+2. [Java project aanmaken](project_aanmaken.md)
+3. [Programma Schrijven en Uitvoeren](programma_uitvoeren.md)
 
 ## Opbouw van de cursus
 We beginnen eerst met wat basisvaardigheden van het programmeren, dat doen we in de eerste 3 lessen:
@@ -30,9 +35,3 @@ We beginnen eerst met wat basisvaardigheden van het programmeren, dat doen we in
 8. [Nog meer herhaling ... for-loops](hoofdstuk8.md) 
 9. [Functionele functies](hoofdstuk9.md)
 10. Wrap it all up... Alles komt tezamen -->
-
-## Belangrijke pagina's
-**Je moet eerst een IDE installeren om Java programma's te kunnen schrijven en uitvoeren.** Verder is het belangrijk dat je weet hoe je een nieuwe project aanmaakt. **Voor elke opdracht moet je namelijk een nieuwe project aanmaken.**
-1. [Installatie](installatie.md)
-2. [Java project aanmaken](project_aanmaken.md)
-3. [Programma Schrijven en Uitvoeren](programma_uitvoeren.md)
