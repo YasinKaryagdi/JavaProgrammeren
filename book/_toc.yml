@@ -19,8 +19,7 @@ parts:
         sections:
           - file: H2/blackbox
           - file: H2/input
-          - file: H2copy/testen_debuggen
-          - file: H2copy/booleaans_basis
+          - file: H2/booleaans_basis
           - file: H2copy/oefeningen_week2
 
       # - file: H2/hoofdstuk2
