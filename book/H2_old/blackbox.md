@@ -1,7 +1,22 @@
 # Black box: focus op invoer en uitvoer
-Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat programmeren. Begin met de vraag: **wat moet erin gaan, en wat moet eruit komen?**. Oftwel, wat is het invoer, en wat is het uitvoer?
 
-Een **black box** is een doos waar je niet in kunt kijken. Je ziet alleen wat erin gaat en wat eruit komt. Zo kun je je op het gewenste gedrag richten, of het nu om een programma gaat of om een methode. Je beschrijft of test het systeem aan de hand van de invoer die je geeft en de uitvoer die je verwacht. Wat er binnenin gebeurt, is op dat moment nog niet belangrijk. De implementatie, oftewel de daadwerkelijke code die van de invoer de uitvoer maakt, kan later komen.
+Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat programmeren. Begin met de vraag: **wat gaat erin en wat moet eruit komen?**
+
+## Inhoud
+
+1. [Een programma als black box](#een-programma-als-black-box)
+2. [Voorspel de uitvoer](#voorspel-de-uitvoer)
+3. [Bekijk en gebruik het programma](#bekijk-en-gebruik-het-programma)
+4. [Test het programma](#test-het-programma)
+5. [Denk na](#denk-na)
+6. [Teststappen om te onthouden](#teststappen-om-te-onthouden)
+7. [Extra oefening: welke code past bij welke tabel? (optioneel)](#extra-oefening-welke-code-past-bij-welke-tabel-optioneel)
+
+## Een programma als black box
+
+Een **black box** is een doos waar je niet in kunt kijken. Je ziet alleen wat erin gaat en wat eruit komt. Wat er binnenin gebeurt, is op dat moment niet belangrijk.
+
+Zo kun je ook naar een programma kijken. Je beschrijft eerst de **invoer** en de gewenste **uitvoer**. De **implementatie**, oftewel de code die de invoer verwerkt, komt daarna.
 
 ```{figure} ../../figures/blackbox.jpg
 ---
@@ -11,41 +26,165 @@ align: center
 Je ziet de invoer (input) en de uitvoer (output). Wat er binnenin de black box gebeurt, hoef je nog niet te weten.
 ```
 
-Bijvoorbeeld: stel dat we een programma willen maken dat bij elk ingevoerd getal 1 optelt. We kunnen eerst vastleggen welk gedrag we verwachten:
+In dit hoofdstuk werken we met een programma dat **de kleinste van twee gehele getallen print**.
 
-| Invoer | Verwachte uitvoer |
-|---:|---:|
-| 1 | 2 |
-| 2 | 3 |
-| 11 | 12 |
+- **Invoer:** twee gehele getallen.
+- **Uitvoer:** de kleinste waarde, één keer geprint.
 
-Deze tabel beschrijft wat het programma moet doen. We hebben nog niet besloten hoe we dat programmeren. Later kunnen we de code schrijven en testen of die bij de voorbeelden de verwachte uitvoer geeft. Verschillende implementaties kunnen hetzelfde gedrag opleveren.
+We gebruiken de namen `getal1` en `getal2` voor de twee getallen.
 
-## Functies en methodes
-Een functie is een klein programma binnen je programma. Dit mini-programma heeft altijd een naam. Je roept de functie aan met haar naam en stopt er invoer in. Wat er in de functie gebeurt, hoef je niet te weten. Vaak krijg je een resultaat terug: de uitvoer. Functies zijn handig omdat je code niet steeds hoeft te herhalen en omdat je programma overzichtelijk blijft. In Java heet een functie een **methode**.
 
-Je herkent een methode aan de **haakjes** achter de naam. Tussen die haakjes zet je de invoer. Je gebruikt methodes al als black box. Kijk maar naar dit programma:
+## Voorspel de uitvoer
+
+Vul eerst alleen de **verwachte uitvoer** in. Bekijk de code nog niet. De andere kolommen gebruik je straks bij het testen.
+
+| `getal1` | `getal2` | Verwachte uitvoer | Werkelijke uitvoer | Klopt het? |
+|---:|---:|---:|---:|:---:|
+| 5 | 8 | | | |
+| 8 | 5 | | | |
+| 6 | 6 | | | |
+| -3 | 2 | | | |
+| 4 | 0 | | | |
+
+Bespreek kort met je buur:
+
+1. Waarom staan zowel `5, 8` als `8, 5` in de tabel?
+2. Wat moet het programma doen als de getallen gelijk zijn?
+3. Welke rijen testen het gedrag bij negatieve getallen en nul?
+
+**Bewaar je tabel.** Je gebruikt die straks om het programma te testen.
+
+De tabel beschrijft **wat** het programma moet doen. Je hoeft nog niet te weten **hoe** de code dat doet. Verschillende implementaties kunnen hetzelfde gedrag veroorzaken.
+
+## Bekijk en gebruik het programma
+
+Werk in `KleinsteGetal.java`, met de klasse `KleinsteGetal`. Hulp nodig bij het aanmaken of uitvoeren? Gebruik de [startinstructies van dit hoofdstuk](hoofdstuk2.md).
+
+Gebruik deze code. Laat een eventuele `package`-regel boven de code staan.
 
 ```java
-Scanner scanner = new Scanner(System.in);
+public class KleinsteGetal {
+    public static void main(String[] args) {
+        int getal1 = 5;
+        int getal2 = 8;
 
-System.out.println("Geef een getal:");
-int getal = scanner.nextInt();
-int uitvoer = getal + 1;
-System.out.println(uitvoer);
+        if (getal1 < getal2) {
+            System.out.println(getal1);
+        } else {
+            System.out.println(getal2);
+        }
+    }
+}
 ```
 
-Hier worden twee methodes gebruikt:
+Voer het programma uit. In de **Console** verschijnt:
 
-- `scanner.nextInt()` heeft geen invoer tussen de haakjes. De methode leest wat de gebruiker typt en geeft een getal terug. Dat getal is de uitvoer van de methode.
-- `System.out.println(...)` krijgt een waarde mee tussen de haakjes en laat die op het scherm zien.
+```text
+5
+```
 
-Je weet niet hoe Java dit precies doet, maar je weet wel wat erin gaat en wat eruit komt. Dat is **hoe je het gebruikt**.
+Je hoeft nog niet elk onderdeel van de code te begrijpen. Voor nu is dit genoeg:
 
-## Oefening: welke code past bij welke beschrijving?
+- De eerste twee regels binnen `main` geven waarden aan `getal1` en `getal2`.
+- De `if-else` kiest welke van de twee printregels wordt uitgevoerd.
+- `System.out.println(...)` print de waarde tussen de haakjes.
 
-Hieronder staan vier tabellen met invoer en de verwachte uitvoer, en vier Java-codefragmenten. Sleep elk programma naar de tabel waarvan de voorbeelden passen bij het gedrag van dat programma. Gebruik alle programma’s precies één keer. Klik daarna op **Controleer**.
+Een `if-else` is een **vertakking**: er wordt een keuze gemaakt. In het onderdeel over booleans leer je precies hoe die keuze werkt.
 
+### Een methode als black box
+
+Een **methode** is een reeks instructies met een naam. Als je de methode **aanroept**, voert Java die instructies uit. Ook een methode kun je als black box bekijken. In een methodeaanroep staan haakjes achter de **methodenaam**.
+
+Je gebruikt bijvoorbeeld al de methode `println`, die je aanroept met `System.out.println(...)`. Je geeft een waarde mee tussen de haakjes en Java laat die op het scherm zien. Je hoeft niet te weten hoe Java het afdrukken intern regelt om deze methode te kunnen gebruiken. 
+
+**Je hoeft dus alleen te weten hoe je de methode aanroept en wat die doet, niet hoe die vanbinnen werkt.**
+
+## Test het programma
+
+Bij **testen** vergelijk je de verwachte uitvoer met de **werkelijke uitvoer**: wat het programma echt laat zien.
+
+Gebruik dezelfde tabel uit [Voorspel de uitvoer](#voorspel-de-uitvoer). Vul nu **Werkelijke uitvoer** en **Klopt het?** aan.
+
+Werk voor **elke** rij zo:
+
+1. Pas in je code alleen de waarden bij `getal1` en `getal2` aan. Laat de rest van de code staan.
+2. Sla het bestand op en voer het programma opnieuw uit.
+3. Noteer de werkelijke uitvoer uit de Console.
+4. Vergelijk die met je verwachting en vul bij **Klopt het?** ja of nee in.
+
+Bijvoorbeeld voor rij 2 veranderen we de toekenningen naar:
+
+```java
+int getal1 = 8;
+int getal2 = 5;
+```
+
+
+### Waarom meerdere tests?
+
+Een programma kan bij één invoer goed werken en bij een andere invoer een fout maken. De vijf testgevallen controleren verschillende situaties: beide volgordes, gelijke waarden, negatieve waarden en nul.
+
+**Eén geslaagde test bewijst niet dat het programma altijd goed werkt.**
+
+Komt een uitkomst niet overeen met je verwachting? Controleer eerst je voorspelling en de waarden die je hebt ingesteld. Noteer kort: **wat verwachtte je en wat zag je?**
+
+
+
+## Denk na
+
+Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord open.
+
+```{raw} html
+<details>
+  <summary>Wat levert het op om vóór het programmeren vast te leggen wat erin gaat en wat eruit moet komen?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> Je weet vooraf wat het programma moet doen. Daardoor kun je gerichter programmeren en later controleren of het resultaat aan je verwachting voldoet.</p>
+</details>
+
+<details>
+  <summary>Hoe helpt een invoer-uitvoertabel om een programma te testen?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> De tabel legt vast welke uitvoer je bij bepaalde invoer verwacht. Je voert die testgevallen uit en vergelijkt de werkelijke uitvoer met je voorspellingen.</p>
+</details>
+
+<details>
+  <summary>Waarom test je zowel 5 en 8 als 8 en 5?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> De kleinste waarde moet niet afhangen van de volgorde. Met deze twee tests controleer je zowel de situatie waarin het eerste getal kleiner is als die waarin het tweede getal kleiner is.</p>
+</details>
+
+<details>
+  <summary>Weet je na één geslaagde test zeker dat het programma altijd goed werkt?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> Nee. Het programma kan bij die invoer goed werken en bij andere invoer fouten maken. Daarom test je verschillende situaties, zoals een andere volgorde, gelijke waarden, negatieve waarden en nul.</p>
+</details>
+
+<details>
+  <summary>Waarom voer je na een wijziging in de code alle tests opnieuw uit?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> Een wijziging kan één fout oplossen, maar ergens anders een nieuwe fout veroorzaken. Door alle testgevallen opnieuw uit te voeren, controleer je of ook eerder werkende invoer-uitvoercombinaties nog steeds kloppen.</p>
+</details>
+
+<details>
+  <summary>Wat zou er mis kunnen gaan als je meteen begint met code schrijven?</summary>
+
+  <p><strong>Mogelijk antwoord:</strong> Je kunt code schrijven die wel wordt uitgevoerd, maar niet precies doet wat je wilde. Ook kun je belangrijke situaties over het hoofd zien. Door eerst het gewenste gedrag vast te leggen, heb je iets om je programma aan te toetsen.</p>
+</details>
+```
+
+## Teststappen om te onthouden
+
+1. **Voorspel:** schrijf de verwachte uitvoer op vóór je het programma uitvoert.
+2. **Controleer:** stel de waarden in de code in, sla op, voer uit en vergelijk de uitvoer met je verwachting.
+3. **Herhaal:** test verschillende situaties en noteer eventuele verschillen.
+
+In [het volgende onderdeel](input.md) vervang je de vaste waarden door getallen die de gebruiker in de Console typt.
+
+## Extra oefening: welke code past bij welke tabel? (optioneel)
+
+Hieronder staan vier tabellen met invoer en uitvoer, en vier codefragmenten. Sleep elk fragment naar de tabel waarvan alle voorbeelden bij het gedrag passen. Klik daarna op **Controleer**.
+
+> **Afkijkhulp:** `*` betekent vermenigvuldigen. `Math.pow(2, invoer)` berekent 2 tot de macht van `invoer`; `(int)` zet het resultaat om naar het type `int`.
 
 ```{raw} html
 <div id="blackbox-match" class="bb-widget">
@@ -278,26 +417,5 @@ Hieronder staan vier tabellen met invoer en de verwachte uitvoer, en vier Java-c
 </div>
 ```
 
-## Denk na
-```{raw} html
-<details>
-  <summary>Wat levert het op om vóór het programmeren vast te leggen wat er in een programma gaat en wat eruit moet komen?</summary>
 
-  <p><strong>Mogelijk antwoord:</strong> Je weet vooraf wat het programma moet doen. Daardoor kun je gerichter programmeren en later controleren of het resultaat aan de verwachting voldoet.</p>
-</details>
-
-<details>
-  <summary>Hoe helpt een invoer-uitvoertabel om te controleren of een programma doet wat je verwacht?</summary>
-
-  <p><strong>Mogelijk antwoord:</strong> De tabel laat zien welke uitvoer bij verschillende invoeren hoort. Je kunt de voorbeelden gebruiken om te testen of het programma de verwachte uitvoer geeft.</p>
-</details>
-
-<details>
-  <summary>Wat zou er mis kunnen gaan als je meteen begint met code schrijven?</summary>
-
-  <p><strong>Mogelijk antwoord:</strong> Je kunt een programma maken dat wel werkt, maar niet doet wat nodig is. Ook kun je belangrijke situaties over het hoofd zien of later veel code moeten aanpassen.</p>
-</details>
-```
-
-
-<!-- Antwoordsleutel: Tabel 1 = C, Tabel 2 = B, Tabel 3 = A, Tabel 4 = D. -->
+<!-- Antwoordsleutel extra koppelopdracht: Tabel 1 = C, Tabel 2 = B, Tabel 3 = A, Tabel 4 = D. -->
