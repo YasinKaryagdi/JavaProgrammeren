@@ -40,8 +40,6 @@ int getal2 = scanner.nextInt();
 
 We moeten de Scanner nog beschikbaar maken en aanmaken. Dat zie je in het complete programma hieronder.
 
-**De `if-else` en de printregels daarin blijven precies hetzelfde.** Ze gebruiken nog steeds `getal1` en `getal2`, ongeacht hoe die variabelen hun waarden hebben gekregen.
-
 ## Het complete programma
 
 Werk verder in `KleinsteGetal.java`. Gebruik deze code. Als er bovenaan al een `package`-regel staat, laat die dan staan, boven de import.
@@ -158,7 +156,6 @@ Werk steeds in `KleinsteGetal.java`. Laat de variabelenamen en de `if-else` onge
 
 1. Verander de vraagteksten. Maak duidelijk dat de gebruiker ook negatieve gehele getallen en nul mag invoeren.
 2. Vervang bij beide vragen `System.out.print()` door `System.out.println()`. Voorspel eerst wat er aan de Console-interactie verandert en voer het programma daarna uit.
-3. Controleer met twee verschillende invoerparen dat de geprinte eindwaarde nog steeds klopt. Leg uit waarom andere vraagteksten of een andere regelindeling de berekening niet veranderen.
 
 ## Onthouden
 
@@ -185,5 +182,5 @@ De methode bepaalt welk soort waarde je leest. De voorbeelden hieronder gebruike
 | `next()` | Leest het volgende stukje tekst tot aan witruimte, zoals een spatie. | `String woord = scanner.next();` |
 | `nextLine()` | Leest de rest van de huidige regel tekst, inclusief eventuele spaties maar zonder de regelovergang. | `String naam = scanner.nextLine();` |
 | `nextInt()` | Leest het volgende gehele getal als `int`. | `int getal = scanner.nextInt();` |
-| `nextDouble()` | Leest het volgende getal als `double`, bijvoorbeeld een getal met decimalen. | `double temperatuur = scanner.nextDouble();` |
-| `nextBoolean()` | Leest `true` of `false` als `boolean`. Dit type behandelen we in het volgende onderdeel. | `boolean doorgaan = scanner.nextBoolean();` |
+| `nextDouble()` | Leest het volgende getal als `double`. | `double temperatuur = scanner.nextDouble();` |
+| `nextBoolean()` | Leest `true` of `false` als `boolean`.| `boolean doorgaan = scanner.nextBoolean();` |
