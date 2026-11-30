@@ -11,11 +11,9 @@ Het doel blijft hetzelfde: **print de kleinste van twee gehele getallen**. Allee
 1. [Van vaste waarden naar gebruikersinvoer](#van-vaste-waarden-naar-gebruikersinvoer)
 2. [Het complete programma](#het-complete-programma)
 3. [Wat gebeurt er in de code?](#wat-gebeurt-er-in-de-code)
-4. [Test opnieuw](#test-opnieuw)
-5. [Zelf aanpassen](#zelf-aanpassen)
-6. [Onthouden](#onthouden)
-7. [Let op bij invoer](#let-op-bij-invoer)
-8. [Andere Scanner-methodes](#andere-scanner-methodes)
+4. [Zelf aanpassen](#zelf-aanpassen)
+5. [Onthouden](#onthouden)
+6. [Andere Scanner-methodes](#andere-scanner-methodes)
 
 ## Van vaste waarden naar gebruikersinvoer
 
@@ -104,7 +102,7 @@ Scanner scanner = new Scanner(System.in);
 
 Deze regel maakt een Scanner die leest uit de standaardinvoer, in Eclipse meestal de Console. De Scanner krijgt de naam `scanner`.
 
-Je maakt hem **één keer** aan en gebruikt dezelfde Scanner voor beide getallen. Je hoeft hier nog niet precies te begrijpen hoe `new` werkt.
+Je maakt het **één keer** aan en gebruikt dezelfde Scanner voor beide getallen.
 
 ### 3. Een vraag stellen
 
@@ -113,8 +111,6 @@ System.out.print("Wat is het eerste gehele getal? ");
 ```
 
 `print()` toont de vraag zonder meteen een nieuwe regel te beginnen. Daardoor kan de gebruiker het antwoord achter de vraag typen.
-
-`println()` begint na het printen wél een nieuwe regel.
 
 ### 4. Het antwoord lezen en opslaan
 
@@ -126,32 +122,8 @@ int getal1 = scanner.nextInt();
 - Die waarde wordt opgeslagen in `getal1`.
 - De volgende aanroep van `scanner.nextInt()` leest het volgende getal. Dat slaan we op in `getal2`.
 
-Je gebruikt de Scanner hier als een **black box**: je weet wat de methode doet, zonder te hoeven weten hoe Java het lezen intern regelt.
-
-### 5. De getallen verwerken
-
-De bestaande `if-else` gebruikt de ingelezen waarden en print de kleinste. Bij gelijke getallen wordt die gedeelde waarde één keer geprint.
-
-De precieze uitleg van de vergelijking en de vertakking volgt in het volgende onderdeel.
-
-## Test opnieuw
-
-Gebruik de invoer-uitvoertabel uit `blackbox.md`, inclusief het testgeval dat je zelf hebt bedacht.
-
-1. Bekijk per rij de twee getallen en je verwachte uitvoer.
-2. Start het programma en typ de twee getallen in de gevraagde volgorde.
-3. Noteer de werkelijke eindwaarde van deze versie van het programma.
-4. Vergelijk die met je verwachting.
-5. Start het programma opnieuw voor de volgende rij.
-
-**Vergelijk alleen de geprinte eindwaarde met je verwachte uitvoer.** De vraagteksten zijn geen onderdeel van die vergelijking.
-
-Je hoeft nu geen waarden in de code te veranderen. Het programma leest bij elke nieuwe uitvoering de getallen die je typt.
-
-Controleer opnieuw beide volgordes, gelijke getallen, negatieve getallen en nul. De manier van invoeren is veranderd, maar het gewenste resultaat niet.
 
 ## Zelf aanpassen
-
 Werk steeds in `KleinsteGetal.java`. Laat de variabelenamen en de `if-else` ongewijzigd.
 
 1. Verander de vraagteksten. Maak duidelijk dat de gebruiker ook negatieve gehele getallen en nul mag invoeren.
@@ -167,15 +139,15 @@ Werk steeds in `KleinsteGetal.java`. Laat de variabelenamen en de `if-else` onge
 
 In [het volgende onderdeel](booleaans_basis.md) leer je hoe de vergelijking tussen `getal1` en `getal2` de keuze in de `if-else` bepaalt.
 
-## Let op bij invoer
+<!-- ## Let op bij invoer
 
 - **Een geheel getal bij `nextInt()`:** typ bijvoorbeeld `16`, `-3` of `0`. Bij tekst of een kommagetal kan Scanner de invoer niet als `int` lezen en ontstaat er een fout. Start het programma dan opnieuw en voer gehele getallen in. Het automatisch opvangen van zulke fouten behandelen we hier nog niet.
 - **Een regel tekst na een getal:** na `nextInt()` kan de regelovergang nog klaarstaan. Een direct daaropvolgende `nextLine()` leest dan eerst de rest van die regel, vaak een lege tekst. Wil je daarna een nieuwe regel tekst lezen, gebruik dan eerst een losse `scanner.nextLine();` om die rest op te lezen.
-- **Het decimaalteken bij `nextDouble()`:** of je een punt of komma moet gebruiken, hangt af van de locale-instelling van de Scanner. Ga er dus niet van uit dat beide altijd werken.
+- **Het decimaalteken bij `nextDouble()`:** of je een punt of komma moet gebruiken, hangt af van de locale-instelling van de Scanner. Ga er dus niet van uit dat beide altijd werken. -->
 
 ## Andere Scanner-methodes
 
-De methode bepaalt welk soort waarde je leest. De voorbeelden hieronder gebruiken een Scanner met de naam `scanner` en slaan het resultaat op in een variabele. Het zijn losse voorbeelden, geen uitbreiding van het kleinste-getalprogramma.
+De methode bepaalt welk soort waarde je leest. De voorbeelden hieronder gebruiken een Scanner met de naam `scanner` en slaan het resultaat op in een variabele.
 
 | Methodenaam | Beschrijving | Voorbeeld |
 |---|---|---|
