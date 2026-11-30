@@ -11,9 +11,10 @@ Het doel blijft hetzelfde: **print de kleinste van twee gehele getallen**. Allee
 1. [Van vaste waarden naar gebruikersinvoer](#van-vaste-waarden-naar-gebruikersinvoer)
 2. [Het complete programma](#het-complete-programma)
 3. [Wat gebeurt er in de code?](#wat-gebeurt-er-in-de-code)
-4. [Zelf aanpassen](#zelf-aanpassen)
-5. [Onthouden](#onthouden)
-6. [Andere Scanner-methodes](#andere-scanner-methodes)
+4. [Test met gebruikersinvoer](#test-met-gebruikersinvoer)
+5. [Zelf aanpassen](#zelf-aanpassen)
+6. [Onthouden](#onthouden)
+7. [Andere Scanner-methodes](#andere-scanner-methodes)
 
 ## Van vaste waarden naar gebruikersinvoer
 
@@ -34,14 +35,18 @@ System.out.print("Wat is het tweede gehele getal? ");
 int getal2 = scanner.nextInt();
 ```
 
-`scanner.nextInt()` leest een geheel getal. Dat getal wordt rechts van `=` verkregen en links ervan opgeslagen in de variabele.
 
-We moeten de Scanner nog beschikbaar maken en aanmaken. Dat zie je in het complete programma hieronder.
+Eerst moet je de Scanner nog beschikbaar maken en aanmaken. Dat zie je in het complete programma hieronder.
 
 ## Het complete programma
 
-Werk verder in `KleinsteGetal.java`. Gebruik deze code. Als er bovenaan al een `package`-regel staat, laat die dan staan, boven de import.
+Werk verder in `KleinsteGetal.java`. Gebruik deze code.
 
+1. Zet de import boven de klasse. Laat een eventuele `package`-regel daar nog boven staan.
+2. Maak de Scanner aan het begin van `main` aan.
+3. Vervang de vaste toekenningen door de vragen en invoerregels.
+
+Je krijgt dan:
 ```java
 import java.util.Scanner;
 
@@ -64,7 +69,9 @@ public class KleinsteGetal {
 }
 ```
 
-### Uitvoeren in Eclipse
+### Invoer typen in Eclipse
+
+Sla het bestand op en voer het programma uit.
 
 1. Sla het bestand op en klik op **Run**.
 2. Klik in de **Console**, achter de eerste vraag.
@@ -72,7 +79,7 @@ public class KleinsteGetal {
 4. Typ bij de tweede vraag nog een geheel getal en druk op **Enter**.
 5. Bekijk de geprinte eindwaarde.
 
-Voorbeeld van de interactie, waarbij de gebruiker `5` en `8` typt:
+**Voorbeeld van de interactie**, waarbij de gebruiker `5` en `8` typt:
 
 ```text
 Wat is het eerste gehele getal? 5
@@ -94,15 +101,15 @@ import java.util.Scanner;
 
 Met deze import kun je de klasse `Scanner` in je code gebruiken.
 
-### 2. Eén Scanner aanmaken
+### 2. Een Scanner aanmaken
 
 ```java
 Scanner scanner = new Scanner(System.in);
 ```
 
-Deze regel maakt een Scanner die leest uit de standaardinvoer, in Eclipse meestal de Console. De Scanner krijgt de naam `scanner`.
+Een **Scanner** kan getallen en tekst uit invoer lezen. Deze regel maakt een Scanner die leest uit `System.in`: de standaardinvoer, in Eclipse meestal de Console.
 
-Je maakt het **één keer** aan en gebruikt dezelfde Scanner voor beide getallen.
+Via de variabele `scanner` gebruik je deze Scanner. Je maakt **één Scanner** aan en gebruikt die voor beide getallen.
 
 ### 3. Een vraag stellen
 
@@ -118,41 +125,50 @@ System.out.print("Wat is het eerste gehele getal? ");
 int getal1 = scanner.nextInt();
 ```
 
-- `scanner.nextInt()` leest het volgende gehele getal en levert een waarde van het type `int` op.
+`nextInt` is een **methode** van Scanner. Met `scanner.nextInt()` roep je die methode aan.
+
+- De methode leest het volgende gehele getal en **geeft dat terug** als een waarde van het type `int`.
 - Die waarde wordt opgeslagen in `getal1`.
 - De volgende aanroep van `scanner.nextInt()` leest het volgende getal. Dat slaan we op in `getal2`.
 
+Anders dan `println()` laat `nextInt()` zelf niets op het scherm zien. De methode levert een waarde op die je in je programma kunt gebruiken.
+
+> **Let op:** voer **gehele getallen** in, bijvoorbeeld `16`, `-3` of `0`. Bij tekst of een getal met decimalen ontstaat een fout en stopt dit programma. Start het dan opnieuw en voer gehele getallen in.
+
+## Test met gebruikersinvoer
+Gebruik de **vijf testgevallen uit [je tabel bij black box](blackbox.md#voorspel-de-uitvoer)**. De verwachte uitvoer blijft hetzelfde: je programma moet nog steeds de kleinste waarde printen.
+
+Hergebruik die tabel en laat alles staan. Is de **Werkelijke uitvoer** van deze versie bij elk testgeval hetzelfde als die van de vorige versie?
+
 
 ## Zelf aanpassen
-Werk steeds in `KleinsteGetal.java`. Laat de variabelenamen en de `if-else` ongewijzigd.
+
+Laat de variabelenamen en de `if-else` ongewijzigd.
 
 1. Verander de vraagteksten. Maak duidelijk dat de gebruiker ook negatieve gehele getallen en nul mag invoeren.
 2. Vervang bij beide vragen `System.out.print()` door `System.out.println()`. Voorspel eerst wat er aan de Console-interactie verandert en voer het programma daarna uit.
+
+Controleer na je wijzigingen opnieuw de een van je testgevallen. De plaats waar je typt kan veranderen, maar de geprinte eindwaarde moet hetzelfde blijven.
 
 ## Onthouden
 
 1. Maak één Scanner met `new Scanner(System.in)` en hergebruik die.
 2. Stel een vraag met `System.out.print(...)` of `System.out.println(...)`.
-3. Lees het antwoord met een Scanner-methode die past bij het soort invoer.
+3. Lees het antwoord met een **Scanner-methode** die past bij het **soort invoer**.
 4. Sla het antwoord op in een variabele van het juiste type.
 5. Gebruik die variabele in de rest van je programma.
 
-In [het volgende onderdeel](booleaans_basis.md) leer je hoe de vergelijking tussen `getal1` en `getal2` de keuze in de `if-else` bepaalt.
-
-<!-- ## Let op bij invoer
-
-- **Een geheel getal bij `nextInt()`:** typ bijvoorbeeld `16`, `-3` of `0`. Bij tekst of een kommagetal kan Scanner de invoer niet als `int` lezen en ontstaat er een fout. Start het programma dan opnieuw en voer gehele getallen in. Het automatisch opvangen van zulke fouten behandelen we hier nog niet.
-- **Een regel tekst na een getal:** na `nextInt()` kan de regelovergang nog klaarstaan. Een direct daaropvolgende `nextLine()` leest dan eerst de rest van die regel, vaak een lege tekst. Wil je daarna een nieuwe regel tekst lezen, gebruik dan eerst een losse `scanner.nextLine();` om die rest op te lezen.
-- **Het decimaalteken bij `nextDouble()`:** of je een punt of komma moet gebruiken, hangt af van de locale-instelling van de Scanner. Ga er dus niet van uit dat beide altijd werken. -->
 
 ## Andere Scanner-methodes
 
-De methode bepaalt welk soort waarde je leest. De voorbeelden hieronder gebruiken een Scanner met de naam `scanner` en slaan het resultaat op in een variabele.
+De methode bepaalt welk soort waarde je leest. De voorbeelden gebruiken een Scanner met de naam `scanner` en slaan het resultaat op in een variabele van de juiste **type**.
 
 | Methodenaam | Beschrijving | Voorbeeld |
 |---|---|---|
 | `next()` | Leest het volgende stukje tekst tot aan witruimte, zoals een spatie. | `String woord = scanner.next();` |
-| `nextLine()` | Leest de rest van de huidige regel tekst, inclusief eventuele spaties maar zonder de regelovergang. | `String naam = scanner.nextLine();` |
+| `nextLine()` | Leest de rest van de huidige regel, zonder de regelovergang. | `String naam = scanner.nextLine();` |
 | `nextInt()` | Leest het volgende gehele getal als `int`. | `int getal = scanner.nextInt();` |
 | `nextDouble()` | Leest het volgende getal als `double`. | `double temperatuur = scanner.nextDouble();` |
-| `nextBoolean()` | Leest `true` of `false` als `boolean`.| `boolean doorgaan = scanner.nextBoolean();` |
+| `nextBoolean()` | Leest `true` of `false` als `boolean`. | `boolean doorgaan = scanner.nextBoolean();` |
+
+In [het volgende onderdeel](booleaans_basis.md) leer je hoe de vergelijking tussen `getal1` en `getal2` de keuze in de `if-else` bepaalt.
