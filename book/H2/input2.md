@@ -138,7 +138,7 @@ Anders dan `println()` laat `nextInt()` zelf niets op het scherm zien. De method
 ## Test met gebruikersinvoer
 Gebruik de **vijf testgevallen uit [je tabel bij black box](blackbox.md#voorspel-de-uitvoer)**. De verwachte uitvoer blijft hetzelfde: je programma moet nog steeds de kleinste waarde printen.
 
-Hergebruik die tabel. Laat alles staan. Is de **Werkelijke uitvoer** van deze versie hetzelfde als van de vorige?.
+Hergebruik die tabel en laat alles staan. Is de **Werkelijke uitvoer** van deze versie bij elk testgeval hetzelfde als die van de vorige versie?
 
 
 ## Zelf aanpassen
