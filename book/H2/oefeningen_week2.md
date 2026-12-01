@@ -1,194 +1,115 @@
 # Oefening: het kleinste van drie getallen
 
-In deze eindopdracht bouw je het programma uit de eerdere onderdelen verder uit. Eerst voorspel je de uitvoer. Daarna voeg je gebruikersinvoer toe en breid je de vertakking uit.
+In deze eindopdracht bouw je het programma uit de eerdere onderdelen verder uit. Eerst voorspel je de uitvoer. Daarna zorg je dat het programma drie gehele getallen inleest. Ten slotte breid je de vertakking uit.
 
-Je maakt één programma: `KleinsteGetal.java`, met de klasse `KleinsteGetal`.
+Je werkt verder in `KleinsteGetal.java`, met de klasse `KleinsteGetal`. Het doel is om **de kleinste van drie gehele getallen een keer te printen**.
 
 ## Inhoud
 
 1. [Deel 1: stel een invoer-uitvoertabel op](#deel-1-stel-een-invoer-uitvoertabel-op)
-2. [Beginprogramma](#beginprogramma)
+2. [Werk verder in je eigen programma](#werk-verder-in-je-eigen-programma)
 3. [Deel 2: lees drie getallen in](#deel-2-lees-drie-getallen-in)
 4. [Deel 3: breid de vertakking uit](#deel-3-breid-de-vertakking-uit)
-5. [Bonus: print ook het op één na kleinste getal](#bonus-print-ook-het-op-één-na-kleinste-getal)
+5. [Bonus: print ook het op één na kleinste getal (optioneel)](#bonus-print-ook-het-op-één-na-kleinste-getal-optioneel)
 6. [Afronden](#afronden)
-7. [Antwoordblad](#antwoordblad)
 
 ## Deel 1: stel een invoer-uitvoertabel op
 
-Voor je de code aanpast, voorspel je wat het programma moet printen. Vul in elke rij de **kleinste waarde** in. Schrijf alleen de verwachte eindwaarde op.
+Voor je de code aanpast, voorspel je wat het programma moet printen. Vul alleen **Verwachte uitvoer** in. Schrijf de kleinste waarde op, zonder extra tekst.
 
-| `getal1` | `getal2` | `getal3` | Verwachte uitvoer |
-|---:|---:|---:|---:|
-| 5 | 8 | 12 | |
-| 8 | 5 | 12 | |
-| 8 | 12 | 5 | |
-| 5 | 5 | 12 | |
-| 12 | 5 | 5 | |
-| 4 | 4 | 4 | |
-| -3 | 2 | 8 | |
-| 5 | 0 | -2 | |
-| 0 | -4 | -2 | |
+| `getal1` | `getal2` | `getal3` | Verwachte uitvoer | Werkelijke uitvoer | Klopt het? |
+|---:|---:|---:|---:|---:|:---:|
+| 5 | 8 | 12 | | | |
+| 8 | 5 | 12 | | | |
+| 5 | 0 | -2 | | | |
+| 5 | 5 | 12 | | | |
+| 4 | 4 | 4 | | | |
 
-Denk bij het invullen aan deze vragen:
+Bespreek kort met je buur:
 
-- Wat gebeurt er als twee of drie getallen gelijk zijn?
-- Wat is de kleinste waarde als getallen negatief zijn of als er nul tussen staat?
+1. Wat gebeurt er als twee of drie getallen gelijk zijn?
+2. Wat is de kleinste waarde als getallen negatief zijn of als er nul tussen staat?
 
-Bewaar deze tabel. Na het testen vul je ook de kolommen **Werkelijke uitvoer** in.
+**Bewaar deze tabel.** In deel 3 vul je de kolommen **"Werkelijke uitvoer"** en **"Klopt het?"** in.
 
-## Beginprogramma
+## Werk verder in je eigen programma
 
-Maak in Eclipse het bestand `KleinsteGetal.java` en de klasse `KleinsteGetal`. Als Eclipse bovenaan al een `package`-regel heeft toegevoegd, laat je die staan.
+Werk verder in je bestaande `KleinsteGetal.java`. **Heb je in de eerdere onderdelen al gebruikersinvoer toegevoegd? Behoud die.**
 
-Begin met het programma uit de eerdere onderdelen. Het gebruikt twee **vaste waarden** en print de kleinste van die twee.
+Heb je nog geen eigen versie? Gebruik dan het [beginprogramma in hoofdstuk2.md](hoofdstuk2.md). Laat een eventuele `package`-regel boven de code staan.
 
-```java
-public class KleinsteGetal {
-    public static void main(String[] args) {
-        int getal1 = 5;
-        int getal2 = 8;
-
-        if (getal1 < getal2) {
-            System.out.println(getal1);
-        } else {
-            System.out.println(getal2);
-        }
-    }
-}
-```
-
-Sla het bestand op en voer het uit. De uitvoer is `5`. Voeg nog geen derde getal of gebruikersinvoer toe voordat je aan het volgende deel begint.
 
 ## Deel 2: lees drie getallen in
 
-Pas nu het programma aan zodat de gebruiker drie gehele getallen kan invoeren. De bestaande vertakking gebruikt in deze tussenstap nog maar `getal1` en `getal2`; `getal3` wordt nog niet gebruikt om de kleinste waarde te bepalen.
+Zorg dat de gebruiker drie gehele getallen kan invoeren. Heb je al invoer voor `getal1` en `getal2`? Behoud die en voeg de invoer voor `getal3` toe. Werk je nog met vaste waarden? Gebruik dan de aanpak uit [input.md](input.md#het-complete-programma).
 
-1. Voeg boven de klasse de import voor `Scanner` toe. Laat een eventuele `package`-regel daarboven staan.
-2. Maak in `main` één Scanner met de naam `scanner`.
-3. Vervang de twee vaste toekenningen door vragen en `scanner.nextInt()`-aanroepen.
-4. Voeg een vraag en een `scanner.nextInt()` voor `getal3` toe.
-5. Controleer tijdelijk of je drie getallen goed worden ingelezen door ze te printen. Verwijder die tijdelijke controleprints weer.
 
-Gebruik deze regels als voorbeeld voor de invoer van `getal1` en `getal2`; voeg zelf de derde invoerregel toe:
+Controleer tijdelijk of de drie getallen goed worden ingelezen door ze te printen. Verwijder die tijdelijke controleprints weer.
 
-```java
-Scanner scanner = new Scanner(System.in);
+De variabelen moeten `getal1`, `getal2` en `getal3` heten. Voer het programma uit en controleer dat het om drie gehele getallen vraagt.
 
-System.out.print("Eerste getal: ");
-int getal1 = scanner.nextInt();
-
-System.out.print("Tweede getal: ");
-int getal2 = scanner.nextInt();
-```
-
-De uiteindelijke variabelen moeten `getal1`, `getal2` en `getal3` heten. Voer het programma uit en controleer dat het om drie ingevoerde getallen vraagt. Het is normaal dat de uitkomst in deze tussenstap alleen afhangt van de eerste twee getallen.
+> **Dit is een tussenstap:** `getal3` wordt al ingelezen, maar als je de vertakking nog niet hebt uitgebreid, vergelijkt die alleen `getal1` en `getal2`. Het is dus normaal dat de uitkomst dan alleen afhangt van de eerste twee getallen.
 
 ## Deel 3: breid de vertakking uit
 
 Pas de `if-else` zo aan dat het programma de kleinste van **alle drie** de ingevoerde getallen print.
 
-- Denk na over welke vergelijkingen je nodig hebt om de drie waarden te vergelijken.
-- Gebruik `if-else`-vertakkingen. Je mag vertakkingen in elkaar zetten, zoals in `booleaans_basis.md`.
-- Houd rekening met gelijke waarden. De kleinste waarde moet ook dan maar één keer worden geprint.
-- Gebruik geen `Math.min`, sorteerfunctie, `&&` of `||` als vervanging voor de vertakkingen.
-- Laat tijdelijke controleprints weg uit je eindversie.
+- Denk na over welke vergelijkingen je nodig hebt.
+- Gebruik `if-else`-vertakkingen. Je mag ze in elkaar zetten, zoals bij de [geneste vertakking](booleaans_basis.md#een-vertakking-binnen-een-vertakking).
+- Houd rekening met gelijke waarden. Print de kleinste waarde ook dan maar één keer.
+- Laat tijdelijke controleprints en extra takmeldingen weg uit je eindversie.
 
-Voer het programma uit met alle rijen uit je invoer-uitvoertabel. Vul per test de werkelijke uitvoer en **Klopt het?** in.
+### Test je programma
 
-| `getal1` | `getal2` | `getal3` | Verwachte uitvoer | Werkelijke uitvoer |
-|---:|---:|---:|---:|---:|
-| 5 | 8 | 12 | | |
-| 8 | 5 | 12 | | |
-| 8 | 12 | 5 | | |
-| 5 | 5 | 12 | | |
-| 12 | 5 | 5 | | |
-| 4 | 4 | 4 | | |
-| -3 | 2 | 8 | | |
-| 5 | 0 | -2 | | |
-| 0 | -4 | -2 | | |
+Gebruik dezelfde vijf rijen uit [je invoer-uitvoertabel](#deel-1-stel-een-invoer-uitvoertabel-op). Laat je voorspellingen staan.
 
-Gaat een test niet goed? Noteer wat je verwachtte en wat er werkelijk gebeurde. Zoek de oorzaak en pas je code aan. Voer daarna **alle** tests opnieuw uit.
+Werk voor **elke** rij zo:
 
-## Bonus: print ook het op één na kleinste getal
+1. Start het programma opnieuw en voer de drie getallen in.
+2. Noteer de geprinte eindwaarde bij **Werkelijke uitvoer**.
+3. Vergelijk die met je verwachting en vul **Klopt het?** in.
 
-Breid je programma uit zodat het naast het kleinste getal ook het **op één na kleinste getal** print.
+### Gaat een test niet goed?
 
-**Dubbele waarden tellen mee.** Bij de getallen `2`, `2` en `7` is het kleinste getal `2` en het op één na kleinste getal ook `2`.
+1. Vergelijk je verwachting met de werkelijke uitvoer. Controleer ook welke getallen je hebt ingevoerd.
+2. Onderzoek welke vergelijkingen en takken jouw code bij die invoer gebruikt. Gebruik eventueel een tijdelijke printregel om een waarde of gekozen tak zichtbaar te maken.
+3. Zoek de oorzaak en pas je code aan.
+4. Voer daarna **alle vijf tests opnieuw uit**, niet alleen de test die eerst misging.
 
-Vul voordat je de bonus programmeert de verwachte tweede waarde in.
+Verwijder tijdelijke controleprints weer. Een wijziging kan één fout oplossen, maar ook een nieuwe fout veroorzaken bij een eerder geslaagde test.
 
-| `getal1` | `getal2` | `getal3` | Verwacht op één na kleinste |
-|---:|---:|---:|---:|
-| 1 | 4 | 7 | |
-| 4 | 1 | 7 | |
-| 4 | 7 | 1 | |
-| 2 | 2 | 7 | |
-| 2 | 7 | 2 | |
-| 7 | 2 | 2 | |
-| -3 | 2 | 8 | |
-| 5 | 0 | -2 | |
-| 4 | 4 | 4 | |
+## Bonus: print ook het op één na kleinste getal (optioneel)
 
-Test ook de bonus. Als je bonus niet lukt, maak je eerst de opdracht voor de kleinste waarde goed af.
+Maak eerst de opdracht voor de kleinste waarde goed af. Breid daarna, als je wilt, je programma uit zodat het naast de kleinste waarde ook de **op één na kleinste waarde** print.
+
+**Dubbele waarden tellen mee.** Bij `2`, `2` en `7` is de kleinste waarde `2` en de op één na kleinste waarde ook `2`.
+
+Vul vóór het programmeren alleen **Verwacht op één na kleinste** in. Gebruik dezelfde tabel daarna om de bonus te controleren.
+
+| `getal1` | `getal2` | `getal3` | Verwacht op één na kleinste | Werkelijk op één na kleinste | Klopt het? |
+|---:|---:|---:|---:|---:|:---:|
+| 1 | 4 | 7 | | | |
+| 4 | 1 | 7 | | | |
+| 4 | 7 | 1 | | | |
+| 2 | 2 | 7 | | | |
+| 4 | 4 | 4 | | | |
+
+Test alle vijf bonusgevallen. Controleer ook of je programma nog steeds de juiste kleinste waarde print.
+
+Lukt de bonus niet? Zorg dan dat je versie voor alleen de kleinste waarde goed blijft werken.
 
 ## Afronden
 
 Controleer voor je inlevert:
 
 - [ ] De klasse en het bestand heten `KleinsteGetal` en `KleinsteGetal.java`.
-- [ ] Het programma leest drie gehele getallen in met `Scanner`.
-- [ ] De vertakkingen bepalen de kleinste van alle drie de getallen.
-- [ ] De uitvoer is bij gelijke getallen ook correct.
-- [ ] Je hebt alle testgevallen uitgevoerd en de resultaten genoteerd.
-- [ ] Tijdelijke controleprints zijn verwijderd.
-- [ ] Als je de bonus hebt gemaakt, heb je ook die testgevallen gecontroleerd.
-- [ ] Je kunt uitleggen welke vergelijkingen je vertakking gebruikt.
+- [ ] Het programma leest drie gehele getallen in met één Scanner, met de naam `scanner`.
+- [ ] De variabelen heten `getal1`, `getal2` en `getal3`.
+- [ ] De vertakkingen bepalen de kleinste van alle drie de getallen en printen die een keer.
+- [ ] De uitvoer is ook correct bij gelijke waarden, negatieve waarden en wanneer een of meer getallen nul zijn.
+- [ ] Je hebt alle vijf verplichte testgevallen uitgevoerd en de resultaten genoteerd.
+- [ ] Tijdelijke controleprints en extra takmeldingen zijn verwijderd.
+- [ ] Als je de bonus hebt gemaakt, heb je ook die vijf testgevallen gecontroleerd.
+- [ ] Je kunt uitleggen welke vergelijkingen en takken je programma gebruikt.
 
-Lever je `.java`-bestand in volgens de afspraak van je docent.
-
-## Antwoordblad
-
-> Probeer de opdracht eerst zelf. Open dit antwoordblad pas nadat je de testtabellen hebt ingevuld.
-
-```{raw} html
-<details>
-  <summary>Antwoorden voor de invoer-uitvoertabel</summary>
-
-  <table>
-    <thead><tr><th>getal1</th><th>getal2</th><th>getal3</th><th>Kleinste waarde</th></tr></thead>
-    <tbody>
-      <tr><td>5</td><td>8</td><td>12</td><td>5</td></tr>
-      <tr><td>8</td><td>5</td><td>12</td><td>5</td></tr>
-      <tr><td>8</td><td>12</td><td>5</td><td>5</td></tr>
-      <tr><td>5</td><td>5</td><td>12</td><td>5</td></tr>
-      <tr><td>12</td><td>5</td><td>5</td><td>5</td></tr>
-      <tr><td>4</td><td>4</td><td>4</td><td>4</td></tr>
-      <tr><td>-3</td><td>2</td><td>8</td><td>-3</td></tr>
-      <tr><td>5</td><td>0</td><td>-2</td><td>-2</td></tr>
-      <tr><td>0</td><td>-4</td><td>-2</td><td>-4</td></tr>
-    </tbody>
-  </table>
-</details>
-
-<details>
-  <summary>Antwoorden voor de bonus</summary>
-
-  <table>
-    <thead><tr><th>getal1</th><th>getal2</th><th>getal3</th><th>Op één na kleinste waarde</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>4</td><td>7</td><td>4</td></tr>
-      <tr><td>4</td><td>1</td><td>7</td><td>4</td></tr>
-      <tr><td>4</td><td>7</td><td>1</td><td>4</td></tr>
-      <tr><td>2</td><td>2</td><td>7</td><td>2</td></tr>
-      <tr><td>2</td><td>7</td><td>2</td><td>2</td></tr>
-      <tr><td>7</td><td>2</td><td>2</td><td>2</td></tr>
-      <tr><td>-3</td><td>2</td><td>8</td><td>2</td></tr>
-      <tr><td>5</td><td>0</td><td>-2</td><td>0</td></tr>
-      <tr><td>4</td><td>4</td><td>4</td><td>4</td></tr>
-    </tbody>
-  </table>
-
-  <p>Bij drie gelijke getallen tellen de waarden op positie één en twee als de kleinste en op één na kleinste.</p>
-</details>
-```
+Lever je `.java`-bestand in op itslearning.
