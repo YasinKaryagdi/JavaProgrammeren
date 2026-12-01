@@ -1,37 +1,67 @@
-# Invoer, uitvoer en testen
+# Invoer, uitvoer en keuzes in Java
 
-In dit hoofdstuk bouw je verder op variabelen, waarden toekennen en printen. Je leert hoe iemand informatie in een Java-programma invoert, hoe je controleert of de uitvoer klopt en hoe je fouten onderzoekt.
+In deze lessenreeks bouw je stap voor stap aan `KleinsteGetal`. In deze programma bepalen we de kleinste van twee getallen.
 
-We gebruiken steeds dezelfde werkwijze:
+Je begint met twee vaste getallen, leert gebruikersinvoer lezen en onderzoekt hoe de `if-else` tak een keuze maakt. Daarna breid je het programma uit zodat het de kleinste van drie getallen bepaalt.
 
-**verwachten → uitvoeren → vergelijken → onderzoeken → verbeteren**
+## Dit leer je
 
-We beginnen met het gewenste gedrag van een programma. Daarna maken we een programma dat invoer leest. Met tests vergelijken we de gewenste uitvoer met wat de code voorspelt en wat er werkelijk gebeurt.
+Na deze lessen kun je:
 
-## Dit hoofdstuk bevat
+- beschrijven welke invoer een programma krijgt en welke uitvoer je verwacht.
+- een testtabel gebruiken om verwachte en werkelijke uitvoer te vergelijken.
+- gehele getallen invoeren met `Scanner` en `nextInt()`.
+- uitleggen hoe vergelijkingen en `if-else` bepalen welke code wordt uitgevoerd.
 
-1. [Een programma als black box](blackbox.md)  
-   Je beschrijft eerst welke invoer een programma krijgt en welke uitvoer je verwacht. Je rekent de verwachte uitkomst uit, zonder al naar code te kijken.
+## Deze hoofdstuk bevat
 
-2. [Tekst invoeren via de console](input.md)  
-   Je leest een regel tekst met `Scanner` en gebruikt die bijvoorbeeld om een speler te begroeten.
+1. [Black box: focus op invoer en uitvoer](blackbox.md)  
+   Voorspel wat het programma met twee vaste getallen moet printen. Daarna bekijk en test je het programma.
 
-3. [Getallen invoeren en gebruiken](input_getallen.md)  
-   Je leest een geheel getal of kommagetal en gebruikt dat in een berekening met de PuntenApp.
+2. [Invoer via de Console](input.md)  
+   Vervang de vaste getallen door twee getallen die je zelf in de Console typt.
 
-4. [Testen met voorbeelden](testen.md)  
-   Je voert tests uit, vergelijkt de werkelijke uitvoer met de gewenste uitvoer en koppelt code aan gedrag.
+3. [Booleans en keuzes met `if-else`](booleaans_basis.md)  
+   Onderzoek hoe vergelijkingen `true` of `false` opleveren en hoe een vertakking daarmee een keuze maakt.
 
-5. [Fouten opsporen met debug-prints](debuggen.md)  
-   Je gebruikt tijdelijke prints om te onderzoeken waar een programma afwijkt van wat je verwacht.
+4. [Oefening: het kleinste van drie getallen](oefening_kleinste_van_drie.md)  
+   Werk verder in je programma. Lees drie getallen in en breid de vertakking uit.
 
-6. [Vergelijkingen en booleans](booleaans_basis.md)  
-   Je zet een concrete ja/nee-vraag om in een vergelijking die `true` of `false` oplevert.
+## Starten in Eclipse
 
-7. [Toepassen: haal je het doel?](oefeningen_week2.md)  
-   Je test en verbetert een programma dat controleert of een speler het doel heeft gehaald.
+Maak een Java Project aan en noem die `KleinsteGetal`. Maak hierna een Class bestand genaamd `KleinsteGetal`.
 
-## De terugkerende PuntenApp
+Weet je niet meer hoe dit moet? Kijk naar het voorbeeld uit week 1:
+1. [Voorbeeld project aanmaken](../extra/project_aanmaken.md)
+2. [Voorbeeld Class bestand aanmaken](../extra/class_bestand_aanmaken.md).
 
-In de eerste pagina’s beschrijf en bouw je stap voor stap een programma dat een naam leest, punten invoert en één bonuspunt optelt. Je gebruikt diezelfde app om te testen en fouten te onderzoeken. In de booleanles vervang je de bonusberekening door een doelcheck op de **ingevoerde punten, zonder bonus**.
 
+
+## Beginprogramma
+
+Dit is het beginprogramma. Het gebruikt twee vaste getallen en print de kleinste waarde. 
+
+Zet de code in `KleinsteGetal.java`. Heb je al een `package`-regel? **Laat die boven de code staan.**
+
+```java
+public class KleinsteGetal {
+    public static void main(String[] args) {
+        int getal1 = 5;
+        int getal2 = 8;
+
+        if (getal1 < getal2) {
+            System.out.println(getal1);
+        } else {
+            System.out.println(getal2);
+        }
+    }
+}
+```
+
+Sla het bestand op en klik op **Run**. De uitvoer in de Console is:
+
+```text
+5
+```
+
+> **Let op:** Werk steeds verder in hetzelfde bestand, `KleinsteGetal.java`. 
