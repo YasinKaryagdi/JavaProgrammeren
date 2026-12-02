@@ -148,7 +148,7 @@ Laat de variabelenamen en de `if-else` ongewijzigd.
 1. Verander de vraagteksten. Maak duidelijk dat de gebruiker ook negatieve gehele getallen en nul mag invoeren.
 2. Vervang bij beide vragen `System.out.print()` door `System.out.println()`. Voorspel eerst wat er aan de Console-interactie verandert en voer het programma daarna uit.
 
-Controleer na je wijzigingen opnieuw de een van je testgevallen. De plaats waar je typt kan veranderen, maar de geprinte eindwaarde moet hetzelfde blijven.
+Controleer na je wijzigingen opnieuw een van je testgevallen.
 
 ## Onthouden
 

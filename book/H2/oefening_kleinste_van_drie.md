@@ -40,7 +40,7 @@ Heb je nog geen eigen versie? Gebruik dan het [beginprogramma in hoofdstuk2.md](
 
 ## Deel 2: lees drie getallen in
 
-Zorg dat de gebruiker drie gehele getallen kan invoeren. Heb je al invoer voor `getal1` en `getal2`? Behoud die en voeg de invoer voor `getal3` toe. Werk je nog met vaste waarden? Gebruik dan de aanpak uit [input.md](input.md#het-complete-programma).
+Zorg dat de gebruiker drie gehele getallen kan invoeren. Heb je al invoer voor `getal1` en `getal2`? Behoud die en voeg de invoer voor `getal3` toe. Werk je nog met vaste waarden? Gebruik dan de aanpak uit [het eerdere onderdeel](input.md#het-complete-programma).
 
 > **Let op**: Gebruik één Scanner met de naam `scanner`. De variabelen moeten `getal1`, `getal2` en `getal3` heten. 
 

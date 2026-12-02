@@ -1,22 +1,23 @@
-# Invoer, uitvoer en keuzes in Java
+# Invoer, uitvoer en keuzes 
 
 In deze lessenreeks bouw je stap voor stap aan `KleinsteGetal`. In deze programma bepalen we de kleinste van twee getallen.
 
-Je begint met twee vaste getallen, leert gebruikersinvoer lezen en onderzoekt hoe de `if-else` tak een keuze maakt. Daarna breid je het programma uit zodat het de kleinste van drie getallen bepaalt.
+Je begint met twee vaste getallen, leert gebruikersinvoer lezen en onderzoekt hoe er een keuze wordt gemaakt in een programma met `if-else` vertakkingen. Daarna breid je het programma uit zodat het de kleinste van drie getallen bepaalt.
 
 ## Dit leer je
 
 Na deze lessen kun je:
 
-- beschrijven welke invoer een programma krijgt en welke uitvoer je verwacht.
-- een testtabel gebruiken om verwachte en werkelijke uitvoer te vergelijken.
+- een programma als **black box** bekijken: eerst vaststellen welke invoer erin gaat en welke uitvoer eruit moet komen, zonder eerst de code te bekijken.
 - gehele getallen invoeren met `Scanner` en `nextInt()`.
-- uitleggen hoe vergelijkingen en `if-else` bepalen welke code wordt uitgevoerd.
+- uitleggen hoe vergelijkingen en `if-else` vertakkingen bepalen welke code wordt uitgevoerd.
+- een programma testen, een fout onderzoeken en je code verbeteren.
 
 ## Deze hoofdstuk bevat
 
 1. [Black box: focus op invoer en uitvoer](blackbox.md)  
-   Voorspel wat het programma met twee vaste getallen moet printen. Daarna bekijk en test je het programma.
+    Je bekijkt het programma eerst als black box: je beschrijft de invoer en voorspelt de gewenste uitvoer zonder naar de code te kijken. Daarna bekijk je het programma en test je je voorspellingen met twee vaste getallen.
+
 
 2. [Invoer via de Console](input.md)  
    Vervang de vaste getallen door twee getallen die je zelf in de Console typt.
@@ -32,7 +33,7 @@ Na deze lessen kun je:
 Maak een Java Project aan en noem die `KleinsteGetal`. Maak hierna een Class bestand genaamd `KleinsteGetal`.
 
 Weet je niet meer hoe dit moet? Kijk naar het voorbeeld uit week 1:
-1. [Voorbeeld project aanmaken](../extra/project_aanmaken.md)
+1. [Voorbeeld Java project aanmaken](../extra/project_aanmaken.md)
 2. [Voorbeeld Class bestand aanmaken](../extra/class_bestand_aanmaken.md).
 
 

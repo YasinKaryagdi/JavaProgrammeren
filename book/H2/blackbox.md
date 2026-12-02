@@ -9,8 +9,7 @@ Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat prog
 3. [Bekijk en gebruik het programma](#bekijk-en-gebruik-het-programma)
 4. [Test het programma](#test-het-programma)
 5. [Denk na](#denk-na)
-6. [Teststappen om te onthouden](#teststappen-om-te-onthouden)
-7. [Extra oefening: welke code past bij welke tabel? (optioneel)](#extra-oefening-welke-code-past-bij-welke-tabel-optioneel)
+6. [Extra oefening: welke code past bij welke tabel? (optioneel)](#extra-oefening-welke-code-past-bij-welke-tabel-optioneel)
 
 ## Een programma als black box
 
@@ -29,7 +28,7 @@ Je ziet de invoer (input) en de uitvoer (output). Wat er binnenin de black box g
 In dit hoofdstuk werken we met een programma dat **de kleinste van twee gehele getallen print**.
 
 - **Invoer:** twee gehele getallen.
-- **Uitvoer:** de kleinste waarde, één keer geprint.
+- **Uitvoer:** de kleinste waarde (een keer geprint).
 
 We gebruiken de namen `getal1` en `getal2` voor de twee getallen.
 
@@ -122,9 +121,9 @@ int getal2 = 5;
 
 ### Waarom meerdere tests?
 
-Een programma kan bij één invoer goed werken en bij een andere invoer een fout maken. De vijf testgevallen controleren verschillende situaties: beide volgordes, gelijke waarden, negatieve waarden en nul.
+Een programma kan bij een bepaalde invoer goed werken en bij een andere invoer een fout maken. De vijf testgevallen controleren verschillende situaties: beide volgordes, gelijke waarden, negatieve waarden en nul.
 
-**Eén geslaagde test bewijst niet dat het programma altijd goed werkt.**
+**Een geslaagde test bewijst niet dat het programma altijd goed werkt.**
 
 Komt een uitkomst niet overeen met je verwachting? Controleer eerst je voorspelling en de waarden die je hebt ingesteld. Noteer kort: **wat verwachtte je en wat zag je?**
 
@@ -136,7 +135,7 @@ Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord ope
 
 ```{raw} html
 <details>
-  <summary>Wat levert het op om vóór het programmeren vast te leggen wat erin gaat en wat eruit moet komen?</summary>
+  <summary>Wat levert het op om voor het programmeren vast te leggen wat erin gaat en wat eruit moet komen?</summary>
 
   <p><strong>Mogelijk antwoord:</strong> Je weet vooraf wat het programma moet doen. Daardoor kun je gerichter programmeren en later controleren of het resultaat aan je verwachting voldoet.</p>
 </details>
@@ -154,7 +153,7 @@ Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord ope
 </details>
 
 <details>
-  <summary>Weet je na één geslaagde test zeker dat het programma altijd goed werkt?</summary>
+  <summary>Weet je na een geslaagde test zeker dat het programma altijd goed werkt?</summary>
 
   <p><strong>Mogelijk antwoord:</strong> Nee. Het programma kan bij die invoer goed werken en bij andere invoer fouten maken. Daarom test je verschillende situaties, zoals een andere volgorde, gelijke waarden, negatieve waarden en nul.</p>
 </details>
@@ -162,7 +161,7 @@ Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord ope
 <details>
   <summary>Waarom voer je na een wijziging in de code alle tests opnieuw uit?</summary>
 
-  <p><strong>Mogelijk antwoord:</strong> Een wijziging kan één fout oplossen, maar ergens anders een nieuwe fout veroorzaken. Door alle testgevallen opnieuw uit te voeren, controleer je of ook eerder werkende invoer-uitvoercombinaties nog steeds kloppen.</p>
+  <p><strong>Mogelijk antwoord:</strong> Een wijziging kan een fout oplossen, maar ergens anders een nieuwe fout veroorzaken. Door alle testgevallen opnieuw uit te voeren, controleer je of ook eerder werkende invoer-uitvoercombinaties nog steeds kloppen.</p>
 </details>
 
 <details>
@@ -172,13 +171,7 @@ Probeer eerst zelf een antwoord te geven. Klap daarna het mogelijke antwoord ope
 </details>
 ```
 
-## Teststappen om te onthouden
-
-1. **Voorspel:** schrijf de verwachte uitvoer op vóór je het programma uitvoert.
-2. **Controleer:** stel de waarden in de code in, sla op, voer uit en vergelijk de uitvoer met je verwachting.
-3. **Herhaal:** test verschillende situaties en noteer eventuele verschillen.
-
-In [het volgende onderdeel](input.md) vervang je de vaste waarden door getallen die de gebruiker in de Console typt.
+Je bent nu klaar met dit onderdeel. In [het volgende onderdeel](input.md) vervang je de vaste waarden door getallen die de gebruiker in de Console typt.
 
 ## Extra oefening: welke code past bij welke tabel? (optioneel)
 
@@ -255,7 +248,7 @@ Hieronder staan vier tabellen met invoer en uitvoer, en vier codefragmenten. Sle
     }
   </style>
 
-  <p class="bb-intro">Sleep elk programma naar één tabel. Je kunt een keuze ongedaan maken en opnieuw proberen.</p>
+  <p class="bb-intro">Sleep elk programma naar een tabel. Je kunt een keuze ongedaan maken en opnieuw proberen.</p>
   <div class="bb-layout">
     <section class="bb-panel" aria-label="Java-programma's">
       <h3>Programma’s</h3>
@@ -286,9 +279,9 @@ Hieronder staan vier tabellen met invoer en uitvoer, en vier codefragmenten. Sle
 
     const tables = [
       { id: '1', rows: [[1, 1], [2, 4], [3, 9]], answer: 'C' },
-      { id: '2', rows: [[1, 2], [2, 3], [11, 12]], answer: 'B' },
+      { id: '2', rows: [[1, 2], [2, 3], [3, 4]], answer: 'B' },
       { id: '3', rows: [[1, 2], [2, 4], [3, 8]], answer: 'A' },
-      { id: '4', rows: [[1, 2], [2, 4], [11, 22]], answer: 'D' }
+      { id: '4', rows: [[1, 2], [2, 4], [3, 6]], answer: 'D' }
     ];
 
     let assignments = {};

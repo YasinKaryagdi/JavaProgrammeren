@@ -7,7 +7,7 @@ Nu onderzoeken we hoe die keuze werkt. De vergelijking `getal1 < getal2` levert 
 ## Inhoud
 
 1. [Een boolean: waar of onwaar](#een-boolean-waar-of-onwaar)
-2. [Getallen vergelijken](#getallen-vergelijken)
+2. [Waarden vergelijken](#waarden-vergelijken)
 3. [Een vergelijking opslaan en printen](#een-vergelijking-opslaan-en-printen)
 4. [Een keuze maken met if-else](#een-keuze-maken-met-if-else)
 5. [De vergelijking rechtstreeks gebruiken](#de-vergelijking-rechtstreeks-gebruiken)
@@ -27,7 +27,7 @@ Een vergelijking kan zo’n waarde opleveren. Bij `getal1 = 5` en `getal2 = 8` i
 
 > **Let op:** `true` en `false` zijn speciale Java-waarden. Schrijf ze met kleine letters en **zonder aanhalingstekens**. `"true"` is tekst, geen boolean.
 
-## Getallen vergelijken
+## Waarden vergelijken
 
 Een vergelijking stelt een vraag over twee waarden. Java bepaalt of het antwoord `true` of `false` is.
 
@@ -42,6 +42,8 @@ Voor deze tabel gebruiken we `getal1 = 5` en `getal2 = 8`.
 | `<=` | is kleiner dan of gelijk aan | `getal1 <= getal2` | `true` |
 | `>=` | is groter dan of gelijk aan | `getal1 >= getal2` | `false` |
 
+> **Let op:** Wij vergelijken variabelen van type `int`, maar je kan ook variabelen van andere typen met elkaar vergelijken.
+
 ### Let op: `=` is niet hetzelfde als `==`
 
 - Met `=` ken je een waarde toe aan een variabele.
@@ -55,7 +57,7 @@ In deze regel gebeurt **eerst de vergelijking rechts van `=`.** Bij `5` en `8` i
 
 ## Een vergelijking opslaan en printen
 
-Werk verder in `KleinsteGetal.java`, met de gebruikersinvoer uit [input.md](input.md#het-complete-programma).
+Werk verder in `KleinsteGetal.java`, met de gebruikersinvoer uit [het vorige onderdeel](input.md#het-complete-programma).
 
 Voeg deze regels toe **na het inlezen van `getal2` en vóór de bestaande `if-else`**:
 
@@ -224,12 +226,13 @@ Voer `6` en `6` in.
 
 - Een `boolean` heeft de waarde `true` of `false`.
 - Een vergelijking levert een boolean op.
-- `=` kent een waarde toe; `==` vergelijkt waarden.
-- Een `if-else` voert één van twee takken uit.
+- `=` kent een waarde toe, terwijl `==` vergelijkt waarden.
+- Een `if-else` voert maar een van twee takken uit.
 - De voorwaarde mag een booleanvariabele of een vergelijking zijn.
 - Bij `<` kan de else-tak ook betekenen dat de waarden gelijk zijn.
 - Een geneste vertakking staat binnen een andere tak. Ze wordt alleen bereikt als die buitenste tak wordt gekozen.
-- Accolades begrenzen de blokken; inspringing maakt de structuur zichtbaar.
+- Accolades begrenzen de blokken.
+- Inspringing maakt de structuur zichtbaar.
 
 ## Antwoorden en uitleg
 
