@@ -1,4 +1,4 @@
-# Invoer, uitvoer en keuzes 
+# H2 Invoer, uitvoer en keuzes 
 
 In deze lessenreeks bouw je stap voor stap aan `KleinsteGetal`. In deze programma bepalen we de kleinste van twee getallen.
 

@@ -24,10 +24,10 @@ parts:
 
       - file: H3/hoofdstuk3
         sections:
-          - file: vergelijkingen_combineren
-          - file: if-elif-else
-          - file: rekenen
-          - file: oefening_rekenmachine
+          - file: H3/vergelijkingen_combineren
+          - file: H3/if-elif-else
+          - file: H3/rekenen
+          - file: H3/oefening_rekenmachine
       # - file: hoofdstuk4
       #   sections:
       #     - file: booleaans
