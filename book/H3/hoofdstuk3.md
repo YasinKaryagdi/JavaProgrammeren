@@ -1,5 +1,19 @@
-# Decompositie, pseudocode, keuzes en rekenen
-Hey lieve leerling! Wat fijn dat je zo enthousiast bent!!! Helaas ben ik nog druk bezig met het opstellen van deze site... Dus voorlopig is H3 nog een mythe, hahaha.... Oke, het wordt eens tijd dat we weer eens aan de slag gingen! Wens je nog een fijne dag!!! Als je vragen hebt kan je ze natuurlijk altijd stellen.
+# H3 Vergelijkingen, keuzes en rekenen
+
+In dit hoofdstuk bouwen we verder op variabelen, booleans en vergelijkingen. Je leert hoe je vergelijkingen combineert, hoe een programma tussen meerdere mogelijkheden kiest en hoe je berekeningen uitvoert in Java.
+
+Bij de voorbeelden voorspel je eerst de uitvoer. Daarna voer je de code uit en controleer je of je voorspelling klopt.
+
+## Dit hoofdstuk bevat
+
+1. [Vergelijkingen combineren](vergelijkingen_combineren.md)  
+   Je leert boolean-expressies combineren met AND, OR en XOR en een uitkomst omkeren met NOT. Je kunt de uitkomst opslaan of de expressie als voorwaarde in een vertakking gebruiken.
+
+2. [Meer keuzes met if, else if en else](if-elif-else.md)  
+   Je leert meerdere voorwaarden na elkaar controleren. Je leert waarom alleen de eerste tak met een ware voorwaarde wordt uitgevoerd.
+
+3. [Rekenen in Java](rekenen.md)  
+   Je leert werken met rekenoperatoren en operanden. Je leert het verschil tussen gehele deling en delen met decimalen en gebruikt `%` om de rest te bepalen.
 
 <!-- # Afronden, machten en wortels
 

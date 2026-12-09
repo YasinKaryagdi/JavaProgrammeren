@@ -23,8 +23,11 @@ parts:
           - file: H2/oefening_kleinste_van_drie
 
       - file: H3/hoofdstuk3
-        # sections:
-        #   - file: oefeningen_hoofdstuk3
+        sections:
+          - file: vergelijkingen_combineren
+          - file: if-elif-else
+          - file: rekenen
+          - file: oefening_rekenmachine
       # - file: hoofdstuk4
       #   sections:
       #     - file: booleaans

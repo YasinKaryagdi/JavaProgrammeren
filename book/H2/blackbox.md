@@ -1,4 +1,4 @@
-# Black box: focus op invoer en uitvoer
+# H2 Black box: focus op invoer en uitvoer
 
 Als je een programma ontwerpt, hoef je niet meteen te weten hoe je het gaat programmeren. Begin met de vraag: **wat gaat erin en wat moet eruit komen?**
 
