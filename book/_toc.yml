@@ -28,6 +28,11 @@ parts:
           - file: H3/if-elif-else
           - file: H3/rekenen
           - file: H3/oefening_rekenmachine
+      - file: H4/hoofdstuk4
+        sections:
+          - file: H4/van_console_naar_interface
+          - file: H4/verplaatsapp
+          - file: H4/nawapp
       # - file: hoofdstuk4
       #   sections:
       #     - file: booleaans
