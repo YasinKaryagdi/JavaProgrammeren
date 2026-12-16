@@ -1,4 +1,4 @@
-# De NAWApp
+# Opdracht: De NAWApp
 
 In de verplaatsApp las je een invoerveld uit. Nu lees je drie invoervelden: **naam, adres en woonplaats**.
 
@@ -18,10 +18,10 @@ NAW staat voor **Naam, Adres en Woonplaats**.
 
 Na deze opdracht kun je:
 
-- labels bij invoervelden plaatsen;
-- meerdere invoervelden uitlezen;
-- teksten samenvoegen met `+`;
-- regelovergangen toevoegen met `\n`;
+- labels bij invoervelden plaatsen.
+- meerdere invoervelden uitlezen.
+- teksten samenvoegen met `+`.
+- regelovergangen toevoegen met `\n`.
 - meerdere regels tonen in een `JTextArea`.
 
 Je gebruikt deze componentnamen:
@@ -40,7 +40,7 @@ Je gebruikt deze componentnamen:
 
 ## Maak de app met de PDF
 
-Doorloop de stappen in de onderstaande PDF. Gebruik de verplaatsApp als afkijkplek als je niet meer weet hoe je een project of JFrame aanmaakt.
+Doorloop de stappen in de onderstaande PDF. Gebruik de [verplaatsApp](verplaatsapp.md) als afkijkplek als je niet meer weet hoe je een project of JFrame aanmaakt.
 
 Werk opnieuw eerst aan de interface en voeg daarna de knopcode toe.
 
@@ -59,7 +59,7 @@ De tekst die de gebruiker zelf invult, staat in het tekstveld ernaast.
 
 ### Meerdere invoervelden uitlezen
 
-In plaats van één tekst lees je nu drie teksten:
+In plaats van een tekst lees je nu drie teksten:
 
 ```java
 String naam = naamVeld.getText();
@@ -89,12 +89,12 @@ Ook deze component heeft de methode `setText(...)`:
 uitvoerArea.setText(uitvoer);
 ```
 
-Je hebt dus een andere uitvoercomponent, maar stelt de inhoud op dezelfde manier in.
+Je hebt dus een andere uitvoercomponent, maar stelt de inhoud op dezelfde manier in, namelijk met de methode `.setText()`.
 
 
 ### Onderzoek de regelovergang
 
-Vervang tijdelijk beide `"\n"`-delen door `" "`.
+Vervang tijdelijk beide `"\n"` stukjes door `" "`.
 
 1. Voorspel hoe de uitvoer verandert.
 2. Test de app.

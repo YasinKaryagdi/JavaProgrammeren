@@ -88,9 +88,9 @@ De methode `main` verdwijnt niet. In een GUI-programma zorgt die meestal voor he
 
 - Een interface is het bedienbare deel van je programma.
 - Invoer, verwerking en uitvoer blijven de basis.
-- Een klik op een knopklik is een gebeurtenis.
+- Een klik op een knop is een gebeurtenis.
 - De event-handler bepaalt wat de app bij die klik doet.
 - `getText()` leest tekst en `setText(...)` stelt tekst in.
 - Een ontworpen interface doet nog niet vanzelf wat je wilt.
 
-Ga verder met [De verplaatsApp](verplaatsapp.md).
+Ga verder met [Opdracht: De verplaatsApp](verplaatsapp.md).
